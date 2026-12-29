@@ -9,264 +9,71 @@
 
 <style>
 :root {
-  --purple: #a000ff;
-  --dark: #10051e;
-  --gold: #ffd12e;
-  --panel: #210d35;
+  --purple:#a000ff;
+  --dark:#10051e;
+  --gold:#ffd12e;
+  --panel:#210d35;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:white;font-family:Arial,sans-serif}
+a{color:white;text-decoration:none}
+button{cursor:pointer;font-weight:bold}
+header{background:#160525;border-bottom:2px solid #8e20dc;position:sticky;top:0;z-index:10}
+nav{max-width:1200px;margin:auto;padding:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:bold}
+.links a:hover{color:var(--gold)}
+.hero{min-height:440px;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 15px;background:linear-gradient(#10051e33,#10051e 100%),url("banner.png") center 40%/cover no-repeat}
+.hero h1{font-size:clamp(42px,9vw,82px);text-shadow:0 0 25px #a000ff}
+.hero h1 span{display:block;color:var(--gold);font-size:.65em}
+.hero p{margin-top:12px;font-weight:bold;letter-spacing:2px}
+.status{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:25px 0 15px;padding:13px 18px;background:#180827;border:1px solid #a000ff;border-radius:12px}
+.dot{width:10px;height:10px;background:orange;border-radius:50%;display:inline-block}
+.btn{display:inline-block;padding:13px 20px;border:none;border-radius:9px;background:linear-gradient(135deg,#c000ff,#7214ce);color:white;font-weight:bold;margin:5px}
+.btn.gold{background:linear-gradient(135deg,#ffe15b,#f0a900);color:#251000}
+.btn:hover{filter:brightness(1.2)}
+.container{max-width:1200px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.panel{background:linear-gradient(145deg,#28103e,#160923);border:1px solid #8527d5;border-radius:15px;padding:20px;box-shadow:0 8px 25px #0006}
+.panel h2{color:var(--gold);margin-bottom:15px}
+.description{color:#d7c6e8;font-size:14px;line-height:1.6;margin-bottom:12px}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.job{background:#200d34;border:1px solid #8d32d5;border-radius:8px;padding:12px 4px;text-align:center;font-size:13px;font-weight:bold}
+.job span{display:block;font-size:25px;margin-bottom:5px}
+.job:hover{background:#54177e}
+.vip-list{list-style:none;line-height:2;color:#e8d9f5;text-align:left;margin:15px 0}
+.vip-list li::before{content:"✔ ";color:var(--gold)}
+.price{font-size:34px;font-weight:900;color:var(--gold);margin:15px}
+.info-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #47275d;padding:12px 0;font-size:14px}
+.online{color:#50ff83}
+.ip{font-family:monospace;color:#e5aaff;word-break:break-all}
+.center{text-align:center}
+.notice{font-size:12px;color:#bcaacb;line-height:1.5;margin-top:12px}
+.nick-box{margin:18px 0;padding:15px;background:#180827;border:1px solid #8d32d5;border-radius:12px;text-align:left}
+.nick-box label{display:block;margin-bottom:9px;font-weight:bold;color:var(--gold)}
+.nick-box input{width:100%;padding:14px;border:1px solid #a000ff;border-radius:8px;background:#10051e;color:white;font-size:16px;outline:none}
+.nick-box input:focus{border-color:var(--gold)}
+#nickMessage{font-size:13px;margin-top:10px;line-height:1.5}
+footer{text-align:center;color:#bba8cc;padding:25px;border-top:1px solid #46215f;margin-top:30px}
+@media(max-width:850px){
+.grid{grid-template-columns:1fr}
+nav{justify-content:center}
+.links{justify-content:center}
+.hero{min-height:390px}
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--dark);
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-a {
-  color: white;
-  text-decoration: none;
-}
-
-button { cursor: pointer; font-weight: bold; }
-
-header {
-  background: #160525;
-  border-bottom: 2px solid #8e20dc;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-nav {
-  max-width: 1200px;
-  margin: auto;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 900;
-}
-
-.logo span { color: var(--gold); }
-
-.links {
-  display: flex;
-  gap: 18px;
-  flex-wrap: wrap;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.links a:hover { color: var(--gold); }
-
-.hero {
-  min-height: 440px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 40px 15px;
-  background:
-    linear-gradient(#10051e33, #10051e 100%),
-    url("banner.png") center 40% / cover no-repeat;
-}
-
-.hero h1 {
-  font-size: clamp(42px, 9vw, 82px);
-  text-shadow: 0 0 25px #a000ff;
-}
-
-.hero h1 span {
-  display: block;
-  color: var(--gold);
-  font-size: .65em;
-}
-
-.hero p {
-  margin-top: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.status {
-  display: inline-flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin: 25px 0 15px;
-  padding: 13px 18px;
-  background: #180827;
-  border: 1px solid #a000ff;
-  border-radius: 12px;
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  background: orange;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.btn {
-  display: inline-block;
-  padding: 13px 20px;
-  border: none;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #c000ff, #7214ce);
-  color: white;
-  font-weight: bold;
-  margin: 5px;
-}
-
-.btn.gold {
-  background: linear-gradient(135deg, #ffe15b, #f0a900);
-  color: #251000;
-}
-
-.btn:hover { filter: brightness(1.2); }
-
-.container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 20px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.panel {
-  background: linear-gradient(145deg, #28103e, #160923);
-  border: 1px solid #8527d5;
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 8px 25px #0006;
-}
-
-.panel h2 {
-  color: var(--gold);
-  margin-bottom: 15px;
-}
-
-.description {
-  color: #d7c6e8;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
-
-.jobs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.job {
-  background: #200d34;
-  border: 1px solid #8d32d5;
-  border-radius: 8px;
-  padding: 12px 4px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.job span {
-  display: block;
-  font-size: 25px;
-  margin-bottom: 5px;
-}
-
-.job:hover { background: #54177e; }
-
-.vip-list {
-  list-style: none;
-  line-height: 2;
-  color: #e8d9f5;
-}
-
-.vip-list li::before {
-  content: "✔ ";
-  color: var(--gold);
-}
-
-.price {
-  font-size: 34px;
-  font-weight: 900;
-  color: var(--gold);
-  margin: 15px;
-}
-
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 1px solid #47275d;
-  padding: 12px 0;
-  font-size: 14px;
-}
-
-.online { color: #50ff83; }
-
-.ip {
-  font-family: monospace;
-  color: #e5aaff;
-  word-break: break-all;
-}
-
-.center { text-align: center; }
-
-.notice {
-  font-size: 12px;
-  color: #bcaacb;
-  line-height: 1.5;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  color: #bba8cc;
-  padding: 25px;
-  border-top: 1px solid #46215f;
-  margin-top: 30px;
-}
-
-@media(max-width: 850px) {
-  .grid { grid-template-columns: 1fr; }
-  nav { justify-content: center; }
-  .links { justify-content: center; }
-  .hero { min-height: 390px; }
-}
-
-@media(max-width: 430px) {
-  .links { gap: 12px; font-size: 13px; }
-  .panel { padding: 15px; }
+@media(max-width:430px){
+.links{gap:12px;font-size:13px}
+.panel{padding:15px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
 <nav>
   <div class="logo">👑 YuNext<span>PT</span></div>
-
   <div class="links">
     <a href="#inicio">⌂ Início</a>
     <a href="#trabalhos">⚒ Trabalhos</a>
@@ -278,7 +85,6 @@ footer {
 </header>
 
 <main>
-
 <section class="hero" id="inicio">
   <div>
     <h1>YuNextPT <span>SURVIVAL</span></h1>
@@ -294,13 +100,11 @@ footer {
       <button class="btn" onclick="copyIP()">▣ COPIAR IP</button>
       <a class="btn gold" href="#trabalhos">JUNTA-TE AGORA!</a>
     </div>
-
     <p id="copyMessage" class="notice"></p>
   </div>
 </section>
 
 <div class="container">
-
 <section class="grid">
 
   <article class="panel" id="trabalhos">
@@ -308,7 +112,6 @@ footer {
     <p class="description">
       Escolhe o teu trabalho e começa a ganhar dinheiro!
     </p>
-
     <div class="jobs">
       <div class="job"><span>⛏️</span>Mineiro</div>
       <div class="job"><span>🌳</span>Lenhador</div>
@@ -320,7 +123,6 @@ footer {
       <div class="job"><span>🧱</span>Pedreiro</div>
       <div class="job"><span>✨</span>Encantador</div>
     </div>
-
     <p class="center" style="margin-top:15px">
       <a class="btn" href="#sobre">Ver trabalhos</a>
     </p>
@@ -329,25 +131,46 @@ footer {
   <article class="panel" id="vip">
     <h2>👑 Loja VIP</h2>
     <p class="description">
-      Torna a tua experiência ainda melhor!
+      Desbloqueia vantagens especiais no YuNextPT Survival!
     </p>
 
     <ul class="vip-list">
-      <li>Mais homes</li>
-      <li>Vantagens VIP configuradas</li>
-      <li>Comandos exclusivos</li>
-      <li>Cor especial no nome, se ativada</li>
+      <li>Até 14 homes</li>
+      <li>Comando /fly</li>
+      <li>Comando /anvil</li>
+      <li>Comando /workbench</li>
+      <li>Comando /enderchest</li>
+      <li>Cor especial no nickname</li>
+      <li>Comando /hat</li>
     </ul>
 
     <div class="center">
       <div class="price">6,00 €</div>
       <p>Categoria VIP</p>
-      <a class="btn gold" href="#sobre">Informações VIP</a>
+    </div>
+
+    <div class="nick-box">
+      <label for="minecraftNick">🎮 O teu nickname Minecraft</label>
+      <input
+        type="text"
+        id="minecraftNick"
+        maxlength="16"
+        minlength="3"
+        placeholder="Escreve o teu nickname"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button class="btn gold" type="button" onclick="confirmNick()">
+        Confirmar nickname
+      </button>
+      <p id="nickMessage" aria-live="polite">
+        Escreve o nome da tua conta Minecraft.
+      </p>
     </div>
 
     <p class="notice">
-      Esta página não processa pagamentos nem atribui categorias automaticamente.
-      Confirma as vantagens e condições com a equipa.
+      A confirmação verifica apenas o formato do nickname.
+      Ainda não processa pagamentos nem atribui o VIP automaticamente.
     </p>
   </article>
 
@@ -387,7 +210,6 @@ footer {
   </p>
   <button class="btn gold" onclick="copyIP()">Junta-te agora!</button>
 </section>
-
 </div>
 </main>
 
@@ -407,6 +229,32 @@ async function copyIP() {
   } catch (error) {
     message.textContent = "IP do servidor: " + SERVER_IP;
   }
+}
+
+function confirmNick() {
+  const input = document.getElementById("minecraftNick");
+  const message = document.getElementById("nickMessage");
+  const nick = input.value.trim();
+
+  const valid = /^[A-Za-z0-9_]{3,16}$/.test(nick);
+
+  if (!nick) {
+    message.style.color = "#ff7777";
+    message.textContent = "Escreve primeiro o teu nickname.";
+    return;
+  }
+
+  if (!valid) {
+    message.style.color = "#ff7777";
+    message.textContent =
+      "Nickname inválido. Usa 3 a 16 letras, números ou _.";
+    return;
+  }
+
+  message.style.color = "#50ff83";
+  message.textContent =
+    "Nickname introduzido: " + nick +
+    ". Confirma que está correto antes de avançar.";
 }
 
 async function checkServer() {
@@ -440,7 +288,6 @@ async function checkServer() {
       count2.textContent = "0";
       dot.style.background = "#ff4545";
     }
-
   } catch (error) {
     status.textContent = "Estado indisponível";
     status2.textContent = "Indisponível";
@@ -453,6 +300,5 @@ async function checkServer() {
 checkServer();
 setInterval(checkServer, 60000);
 </script>
-
 </body>
 </html>
