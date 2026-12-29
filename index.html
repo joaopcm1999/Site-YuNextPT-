@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160526">
+<title>YuNextPT Survival</title>
+
+<style>
+:root {
+  --purple: #a000ff;
+  --dark: #10051e;
+  --gold: #ffd12e;
+  --panel: #210d35;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+button { cursor: pointer; font-weight: bold; }
+
+header {
+  background: #160525;
+  border-bottom: 2px solid #8e20dc;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.logo span { color: var(--gold); }
+
+.links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.links a:hover { color: var(--gold); }
+
+.hero {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 15px;
+  background:
+    linear-gradient(#10051e33, #10051e 100%),
+    url("banner.png") center 40% / cover no-repeat;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 9vw, 82px);
+  text-shadow: 0 0 25px #a000ff;
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--gold);
+  font-size: .65em;
+}
+
+.hero p {
+  margin-top: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.status {
+  display: inline-flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 25px 0 15px;
+  padding: 13px 18px;
+  background: #180827;
+  border: 1px solid #a000ff;
+  border-radius: 12px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: orange;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #c000ff, #7214ce);
+  color: white;
+  font-weight: bold;
+  margin: 5px;
+}
+
+.btn.gold {
+  background: linear-gradient(135deg, #ffe15b, #f0a900);
+  color: #251000;
+}
+
+.btn:hover { filter: brightness(1.2); }
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.panel {
+  background: linear-gradient(145deg, #28103e, #160923);
+  border: 1px solid #8527d5;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 8px 25px #0006;
+}
+
+.panel h2 {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.description {
+  color: #d7c6e8;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.job {
+  background: #200d34;
+  border: 1px solid #8d32d5;
+  border-radius: 8px;
+  padding: 12px 4px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.job span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.job:hover { background: #54177e; }
+
+.vip-list {
+  list-style: none;
+  line-height: 2;
+  color: #e8d9f5;
+}
+
+.vip-list li::before {
+  content: "✔ ";
+  color: var(--gold);
+}
+
+.price {
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--gold);
+  margin: 15px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #47275d;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.online { color: #50ff83; }
+
+.ip {
+  font-family: monospace;
+  color: #e5aaff;
+  word-break: break-all;
+}
+
+.center { text-align: center; }
+
+.notice {
+  font-size: 12px;
+  color: #bcaacb;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #bba8cc;
+  padding: 25px;
+  border-top: 1px solid #46215f;
+  margin-top: 30px;
+}
+
+@media(max-width: 850px) {
+  .grid { grid-template-columns: 1fr; }
+  nav { justify-content: center; }
+  .links { justify-content: center; }
+  .hero { min-height: 390px; }
+}
+
+@media(max-width: 430px) {
+  .links { gap: 12px; font-size: 13px; }
+  .panel { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <div class="logo">👑 YuNext<span>PT</span></div>
+
+  <div class="links">
+    <a href="#inicio">⌂ Início</a>
+    <a href="#trabalhos">⚒ Trabalhos</a>
+    <a href="#vip">🛒 Loja VIP</a>
+    <a href="#ranking">🏆 Rankings</a>
+    <a href="#sobre">Sobre</a>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div>
+    <h1>YuNextPT <span>SURVIVAL</span></h1>
+    <p>JOGA · EXPLORA · EVOLUI</p>
+
+    <div class="status">
+      <span class="dot" id="dot"></span>
+      <b id="serverStatus">A verificar servidor...</b>
+      <span id="players"></span>
+    </div>
+
+    <div>
+      <button class="btn" onclick="copyIP()">▣ COPIAR IP</button>
+      <a class="btn gold" href="#trabalhos">JUNTA-TE AGORA!</a>
+    </div>
+
+    <p id="copyMessage" class="notice"></p>
+  </div>
+</section>
+
+<div class="container">
+
+<section class="grid">
+
+  <article class="panel" id="trabalhos">
+    <h2>⚒ Trabalhos</h2>
+    <p class="description">
+      Escolhe o teu trabalho e começa a ganhar dinheiro!
+    </p>
+
+    <div class="jobs">
+      <div class="job"><span>⛏️</span>Mineiro</div>
+      <div class="job"><span>🌳</span>Lenhador</div>
+      <div class="job"><span>🌾</span>Agricultor</div>
+      <div class="job"><span>🎣</span>Pescador</div>
+      <div class="job"><span>🏹</span>Caçador</div>
+      <div class="job"><span>⚒️</span>Ferreiro</div>
+      <div class="job"><span>🧪</span>Alquimista</div>
+      <div class="job"><span>🧱</span>Pedreiro</div>
+      <div class="job"><span>✨</span>Encantador</div>
+    </div>
+
+    <p class="center" style="margin-top:15px">
+      <a class="btn" href="#sobre">Ver trabalhos</a>
+    </p>
+  </article>
+
+  <article class="panel" id="vip">
+    <h2>👑 Loja VIP</h2>
+    <p class="description">
+      Torna a tua experiência ainda melhor!
+    </p>
+
+    <ul class="vip-list">
+      <li>Mais homes</li>
+      <li>Vantagens VIP configuradas</li>
+      <li>Comandos exclusivos</li>
+      <li>Cor especial no nome, se ativada</li>
+    </ul>
+
+    <div class="center">
+      <div class="price">6,00 €</div>
+      <p>Categoria VIP</p>
+      <a class="btn gold" href="#sobre">Informações VIP</a>
+    </div>
+
+    <p class="notice">
+      Esta página não processa pagamentos nem atribui categorias automaticamente.
+      Confirma as vantagens e condições com a equipa.
+    </p>
+  </article>
+
+  <article class="panel" id="sobre">
+    <h2>ⓘ Informações do Servidor</h2>
+
+    <div class="info-row">
+      <span>Estado:</span>
+      <b class="online" id="state2">A verificar</b>
+    </div>
+
+    <div class="info-row">
+      <span>Jogadores:</span>
+      <b id="count2">—</b>
+    </div>
+
+    <div class="info-row">
+      <span>Versão:</span>
+      <b>1.21.11</b>
+    </div>
+
+    <div class="info-row">
+      <span>IP:</span>
+      <b class="ip">yunextpt.cubixgg.com</b>
+    </div>
+
+    <button class="btn" onclick="copyIP()">Copiar endereço IP</button>
+  </article>
+
+</section>
+
+<section class="panel center" id="ranking" style="margin-top:20px">
+  <h2>🏆 YuNextPT Survival</h2>
+  <p class="description">
+    Onde a diversão nunca acaba!
+    Entra no servidor e começa a construir a tua história.
+  </p>
+  <button class="btn gold" onclick="copyIP()">Junta-te agora!</button>
+</section>
+
+</div>
+</main>
+
+<footer>
+  © 2026 YuNextPT Survival · Todos os direitos reservados
+</footer>
+
+<script>
+const SERVER_IP = "yunextpt.cubixgg.com";
+
+async function copyIP() {
+  const message = document.getElementById("copyMessage");
+
+  try {
+    await navigator.clipboard.writeText(SERVER_IP);
+    message.textContent = "IP copiado! Cola-o no Minecraft.";
+  } catch (error) {
+    message.textContent = "IP do servidor: " + SERVER_IP;
+  }
+}
+
+async function checkServer() {
+  const status = document.getElementById("serverStatus");
+  const status2 = document.getElementById("state2");
+  const players = document.getElementById("players");
+  const count2 = document.getElementById("count2");
+  const dot = document.getElementById("dot");
+
+  try {
+    const response = await fetch(
+      "https://api.mcstatus.io/v2/status/java/" + SERVER_IP
+    );
+
+    if (!response.ok) throw new Error("Erro");
+
+    const data = await response.json();
+
+    if (data.online) {
+      status.textContent = "Servidor Online!";
+      status2.textContent = "Online";
+      players.textContent =
+        data.players.online + " jogadores online";
+      count2.textContent =
+        data.players.online + " / " + data.players.max;
+      dot.style.background = "#39ef78";
+    } else {
+      status.textContent = "Servidor Offline";
+      status2.textContent = "Offline";
+      players.textContent = "";
+      count2.textContent = "0";
+      dot.style.background = "#ff4545";
+    }
+
+  } catch (error) {
+    status.textContent = "Estado indisponível";
+    status2.textContent = "Indisponível";
+    players.textContent = "";
+    count2.textContent = "—";
+    dot.style.background = "orange";
+  }
+}
+
+checkServer();
+setInterval(checkServer, 60000);
+</script>
+
+</body>
+</html>
