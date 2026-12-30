@@ -1,1 +1,253 @@
 
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160526">
+<title>Consultar Encomenda | YuNextPT</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:#10051e;
+  color:white;
+  font-family:Arial,sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.card{
+  width:100%;
+  max-width:500px;
+  padding:25px;
+  background:linear-gradient(145deg,#28103e,#160923);
+  border:1px solid #8527d5;
+  border-radius:16px;
+  box-shadow:0 8px 25px #0006;
+}
+.logo{
+  text-align:center;
+  font-size:26px;
+  font-weight:900;
+  margin-bottom:25px;
+}
+.logo span{color:#ffd12e}
+h1{
+  color:#ffd12e;
+  text-align:center;
+  font-size:24px;
+  margin-bottom:12px;
+}
+.description{
+  color:#d7c6e8;
+  text-align:center;
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:22px;
+}
+input{
+  width:100%;
+  padding:15px;
+  border:1px solid #a000ff;
+  border-radius:8px;
+  background:#10051e;
+  color:white;
+  font-size:16px;
+  outline:none;
+  text-transform:uppercase;
+}
+input:focus{border-color:#ffd12e}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border:0;
+  border-radius:8px;
+  background:linear-gradient(135deg,#ffe15b,#f0a900);
+  color:#251000;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+#message{
+  margin-top:15px;
+  font-size:14px;
+  line-height:1.5;
+  text-align:center;
+}
+.result{
+  margin-top:20px;
+  padding:16px;
+  background:#10051e;
+  border:1px solid #60318a;
+  border-radius:10px;
+  line-height:2;
+  overflow-wrap:anywhere;
+  font-size:14px;
+}
+.result strong{color:#ffd12e}
+.status{
+  color:#50ff83;
+  font-weight:bold;
+}
+.back{
+  display:block;
+  margin-top:20px;
+  text-align:center;
+  color:#d7aaff;
+  text-decoration:none;
+  font-size:14px;
+}
+.back:hover{color:#ffd12e}
+footer{
+  text-align:center;
+  color:#bba8cc;
+  font-size:12px;
+  margin-top:25px;
+}
+[hidden]{display:none!important}
+</style>
+</head>
+
+<body>
+<main class="card">
+  <div class="logo">👑 YuNext<span>PT</span></div>
+
+  <h1>🔎 Consultar encomenda</h1>
+
+  <p class="description">
+    Introduz o código que recebeste quando criaste o teu pedido VIP
+    para consultares o estado da encomenda.
+  </p>
+
+  <input
+    type="text"
+    id="orderCode"
+    maxlength="20"
+    placeholder="Exemplo: YU1767091234567890123"
+    autocomplete="off"
+    spellcheck="false"
+    aria-label="Código da encomenda"
+  >
+
+  <button id="searchButton" type="button" onclick="checkOrder()">
+    CONSULTAR PEDIDO
+  </button>
+
+  <p id="message" aria-live="polite"></p>
+
+  <section class="result" id="result" hidden>
+    <p><strong>Código:</strong> <span id="codeResult"></span></p>
+    <p><strong>Nickname:</strong> <span id="nickResult"></span></p>
+    <p><strong>Produto:</strong> <span id="productResult"></span></p>
+    <p><strong>Preço:</strong> <span id="priceResult"></span></p>
+    <p><strong>Estado:</strong> <span class="status" id="statusResult"></span></p>
+    <p><strong>Criada em:</strong> <span id="createdResult"></span></p>
+    <p><strong>Atualizada em:</strong> <span id="updatedResult"></span></p>
+  </section>
+
+  <a class="back" href="index.html">← Voltar ao YuNextPT</a>
+
+  <footer>
+    © 2026 YuNextPT Survival · Todos os direitos reservados
+  </footer>
+</main>
+
+<script>
+const API_URL = "https://yunextptapi2.joaopcm1999.workers.dev";
+
+const input = document.getElementById("orderCode");
+const button = document.getElementById("searchButton");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+
+function showMessage(text,color="#d7c6e8"){
+  message.textContent=text;
+  message.style.color=color;
+}
+
+function displayDate(value){
+  if(!value) return "Ainda não disponível";
+
+  const date = new Date(value);
+
+  if(Number.isNaN(date.getTime())) return String(value);
+
+  return date.toLocaleString("pt-PT");
+}
+
+function showValue(id,value){
+  document.getElementById(id).textContent =
+    value === null || value === undefined || value === ""
+      ? "—"
+      : String(value);
+}
+
+async function checkOrder(){
+  const code=input.value.trim().toUpperCase();
+
+  result.hidden=true;
+
+  if(!/^YU[A-Z0-9]{10,18}$/.test(code)){
+    showMessage("Introduz um código de encomenda válido.", "#ff7777");
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="A CONSULTAR...";
+  showMessage("A procurar a tua encomenda...");
+
+  try{
+    const response=await fetch(
+      API_URL+"/order?code="+encodeURIComponent(code)
+    );
+
+    const data=await response.json();
+
+    if(!response.ok){
+      throw new Error(data.erro || data.mensagem || "Não foi possível consultar a encomenda.");
+    }
+
+    // Aceita o objeto direto ou dentro de uma propriedade pedido.
+    const order=data.pedido || data.encomenda || data;
+
+    if(data.encontrado===false || data.sucesso===false ||
+       (!order.order_code && !order.codigo)){
+      throw new Error("Não foi encontrada nenhuma encomenda com esse código.");
+    }
+
+    showValue("codeResult",order.order_code || order.codigo || code);
+    showValue("nickResult",order.player_name || order.nick || order.nickname);
+    showValue("productResult",order.product || order.produto);
+    
+    const price=order.price ?? order.preco;
+    showValue("priceResult",price === undefined ? "—" : Number(price).toFixed(2)+" €");
+
+    const status=order.status || order.estado || "PENDENTE";
+    showValue("statusResult",status);
+
+    showValue("createdResult",displayDate(order.created_at || order.criado_em));
+    showValue("updatedResult",displayDate(order.updated_at || order.atualizado_em));
+
+    result.hidden=false;
+    showMessage("✔ Encomenda encontrada!", "#50ff83");
+
+  }catch(error){
+    console.error("Erro ao consultar encomenda:",error);
+    showMessage(error.message || "Erro ao consultar. Tenta novamente.", "#ff7777");
+  }finally{
+    button.disabled=false;
+    button.textContent="CONSULTAR PEDIDO";
+  }
+}
+
+input.addEventListener("keydown",function(event){
+  if(event.key==="Enter") checkOrder();
+});
+</script>
+</body>
+</html>
