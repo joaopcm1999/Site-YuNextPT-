@@ -1,1 +1,288 @@
 
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160526">
+<title>Comprar VIP - YuNextPT</title>
+
+<style>
+:root {
+  --purple:#a000ff;
+  --dark:#10051e;
+  --gold:#ffd12e;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--dark);
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+header {
+  background:#160525;
+  border-bottom:2px solid #8e20dc;
+  padding:18px;
+  text-align:center;
+  font-size:23px;
+  font-weight:900;
+}
+
+header span {
+  color:var(--gold);
+}
+
+.container {
+  max-width:550px;
+  margin:50px auto;
+  padding:20px;
+}
+
+.panel {
+  background:linear-gradient(145deg,#28103e,#160923);
+  border:1px solid #8527d5;
+  border-radius:15px;
+  padding:25px;
+  box-shadow:0 8px 25px #0006;
+}
+
+h2 {
+  color:var(--gold);
+  margin-bottom:15px;
+}
+
+.description {
+  color:#d7c6e8;
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+.price {
+  font-size:34px;
+  font-weight:900;
+  color:var(--gold);
+  text-align:center;
+  margin:20px;
+}
+
+label {
+  display:block;
+  margin-bottom:9px;
+  font-weight:bold;
+  color:var(--gold);
+}
+
+input {
+  width:100%;
+  padding:14px;
+  border:1px solid var(--purple);
+  border-radius:8px;
+  background:#10051e;
+  color:white;
+  font-size:16px;
+  outline:none;
+}
+
+input:focus {
+  border-color:var(--gold);
+}
+
+.btn {
+  display:block;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:9px;
+  background:linear-gradient(135deg,#ffe15b,#f0a900);
+  color:#251000;
+  font-weight:bold;
+  font-size:15px;
+  margin-top:15px;
+  cursor:pointer;
+}
+
+.btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+#message {
+  margin-top:15px;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.success {
+  color:#50ff83;
+}
+
+.error {
+  color:#ff7777;
+}
+
+.notice {
+  color:#bcaacb;
+  font-size:12px;
+  line-height:1.5;
+  margin-top:20px;
+}
+
+.back {
+  display:block;
+  text-align:center;
+  color:#e5aaff;
+  margin-top:20px;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  👑 YuNext<span>PT</span>
+</header>
+
+<main class="container">
+  <section class="panel">
+
+    <h2>👑 Comprar VIP</h2>
+
+    <p class="description">
+      Desbloqueia vantagens especiais no YuNextPT Survival!
+      Primeiro, confirma o teu nickname Minecraft.
+    </p>
+
+    <div class="price">6,00 €</div>
+
+    <label for="minecraftNick">
+      🎮 Nickname Minecraft
+    </label>
+
+    <input
+      type="text"
+      id="minecraftNick"
+      maxlength="16"
+      minlength="3"
+      placeholder="Introduz o teu nickname"
+      autocomplete="off"
+      spellcheck="false"
+    >
+
+    <button class="btn" id="searchButton" onclick="searchNick()">
+      🔎 PROCURAR NICK
+    </button>
+
+    <p id="message" aria-live="polite">
+      Introduz o teu nickname para verificar se está registado.
+    </p>
+
+    <div id="confirmed" hidden>
+      <p class="success">
+        ✔ Nickname autenticado!
+      </p>
+
+      <p id="confirmedNick"></p>
+
+      <button class="btn" disabled>
+        Checkout indisponível em modo de testes
+      </button>
+    </div>
+
+    <p class="notice">
+      A confirmação do nickname não significa que o pagamento foi efetuado.
+      Os pagamentos reais ainda não estão configurados.
+    </p>
+
+    <a class="back" href="index.html">
+      ← Voltar ao site
+    </a>
+
+  </section>
+</main>
+
+<script>
+const API_URL =
+  "https://yunextptapi2.joaopcm1999.workers.dev";
+
+async function searchNick() {
+  const input = document.getElementById("minecraftNick");
+  const button = document.getElementById("searchButton");
+  const message = document.getElementById("message");
+  const confirmed = document.getElementById("confirmed");
+
+  const nick = input.value.trim();
+
+  confirmed.hidden = true;
+
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
+    message.className = "error";
+    message.textContent =
+      "✘ Nome errado. Introduz um nickname válido.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "A PROCURAR...";
+  message.className = "";
+  message.textContent = "A consultar o servidor YuNextPT...";
+
+  try {
+    const response = await fetch(
+      API_URL + "/player?nick=" + encodeURIComponent(nick)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.erro || "Não foi possível verificar o nickname."
+      );
+    }
+
+    if (data.encontrado !== true) {
+      message.className = "error";
+      message.textContent =
+        "✘ Nome errado! Este jogador não está registado no YuNextPT.";
+      return;
+    }
+
+    const confirmedNick = data.nick || nick;
+
+    message.className = "success";
+    message.textContent = "✔ Nome correto! Jogador encontrado.";
+
+    document.getElementById("confirmedNick").textContent =
+      "Nickname confirmado: " + confirmedNick;
+
+    confirmed.hidden = false;
+
+  } catch (error) {
+    message.className = "error";
+    message.textContent =
+      error.message || "Erro de ligação. Tenta novamente.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "🔎 PROCURAR NICK";
+  }
+}
+
+document.getElementById("minecraftNick")
+  .addEventListener("input", function() {
+    document.getElementById("confirmed").hidden = true;
+    document.getElementById("message").className = "";
+    document.getElementById("message").textContent =
+      "Nickname alterado. Faz novamente a pesquisa.";
+  });
+</script>
+
+</body>
+</html>
