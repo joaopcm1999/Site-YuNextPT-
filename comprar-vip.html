@@ -6,348 +6,291 @@
 <meta name="theme-color" content="#160526">
 <title>Comprar VIP - YuNextPT</title>
 
-<!-- Verificação anti-bot (usa apenas a chave pública do Turnstile) -->
+<!-- Verificação anti-bot (chave pública do Turnstile) -->
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
-<!-- Botão do PayPal (já tem o teu ID de cliente colocado; não metas aqui a senha secreta) -->
+<!-- Botão do PayPal (Client ID público; nunca coloques o Secret aqui) -->
 <script src="https://www.paypal.com/sdk/js?client-id=Afjw_8jANP26_ajpG_x8Kx8YH1cqQiGOdbpIkpacO1RilXulYxfg1W2yUcXEWMQQP3vhjbOIaSf439ZI&currency=EUR&intent=capture"></script>
 
 <style>
+:root{
+  --bg-1:#140423;
+  --bg-2:#280e42;
+  --card:#1f0f31;
+  --card-2:#160b24;
+  --gold:#e5bd55;
+  --gold-dark:#c99a2e;
+  --gold-soft:rgba(229,189,85,.14);
+  --border:rgba(213,168,59,.45);
+  --text:#f7f4fb;
+  --muted:#bfb1cf;
+  --ok-bg:#0f3a26;
+  --ok-text:#8cffb4;
+  --err-bg:#471925;
+  --err-text:#ffa3ad;
+  --info-bg:#2a1f45;
+  --info-text:#e2d4ff;
+}
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   min-height:100vh;
-  font-family:Arial,sans-serif;
-  background:linear-gradient(135deg,#160526,#2b1045);
-  color:white;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(229,189,85,.10), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(132,68,204,.18), transparent 45%),
+    linear-gradient(135deg,var(--bg-1),var(--bg-2));
+  color:var(--text);
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:20px;
+  padding:24px 16px;
 }
-.container{
+
+.card{
   width:100%;
-  max-width:460px;
-  background:#211033;
-  border:1px solid #d5a83b;
-  border-radius:18px;
-  padding:28px 22px;
+  max-width:480px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:28px 24px 24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.52);
+}
+
+.top{
   text-align:center;
-  box-shadow:0 10px 35px #0008;
+  margin-bottom:20px;
 }
-h1{color:#e5bd55;margin-top:0}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 12px;
+  border-radius:999px;
+  background:var(--gold-soft);
+  border:1px solid rgba(229,189,85,.35);
+  color:var(--gold);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+h1{
+  margin:0;
+  font-size:28px;
+  color:var(--gold);
+  letter-spacing:.4px;
+}
+
+.subtitle{
+  margin:6px 0 0;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.product-box{
+  background:var(--card-2);
+  border:1px solid rgba(229,189,85,.25);
+  border-radius:16px;
+  padding:16px 18px;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.product-info h2{
+  margin:0 0 4px;
+  font-size:18px;
+  color:#fff;
+}
+
+.product-info p{
+  margin:0;
+  font-size:13px;
+  color:var(--muted);
+}
+
 .price{
-  font-size:30px;
-  font-weight:bold;
-  color:#e5bd55;
-  margin:18px 0;
+  font-size:28px;
+  font-weight:800;
+  color:var(--gold);
+  white-space:nowrap;
 }
-input{
-  width:100%;
-  padding:15px;
-  border-radius:9px;
-  border:1px solid #b58b35;
-  background:#160c20;
-  color:white;
-  font-size:16px;
-  margin:12px 0;
-  outline:none;
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:20px;
 }
-button{
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:9px;
-  background:linear-gradient(90deg,#d4a638,#f3d477);
-  color:#24152f;
-  font-weight:bold;
-  font-size:15px;
-  cursor:pointer;
-  margin-top:12px;
+
+.step{
+  background:var(--card-2);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  padding:8px 6px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  transition:.2s;
 }
-button:disabled{
-  opacity:.45;
-  cursor:not-allowed;
+
+.step.active{
+  border-color:var(--gold);
+  color:var(--gold);
+  background:var(--gold-soft);
+  font-weight:700;
 }
-.status{
-  margin-top:17px;
-  padding:12px;
-  border-radius:8px;
-  display:none;
-  overflow-wrap:anywhere;
-  white-space:pre-line;
+
+.step.done{
+  border-color:rgba(140,255,180,.45);
+  color:var(--ok-text);
+  background:rgba(15,58,38,.55);
+}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:#e8def5;
+  margin-bottom:7px;
   text-align:left;
 }
-.success{display:block;background:#123d29;color:#8cffb4}
-.error{display:block;background:#481c27;color:#ff9da8}
-.info{display:block;background:#30234a;color:#e5d5ff}
+
+input{
+  width:100%;
+  padding:14px 15px;
+  border-radius:11px;
+  border:1px solid rgba(181,139,53,.65);
+  background:#13091f;
+  color:#fff;
+  font-size:16px;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+
+input::placeholder{color:#867699}
+
+input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(229,189,85,.18);
+}
+
 #turnstile{
   display:flex;
   justify-content:center;
   margin:16px 0;
+  min-height:65px;
 }
+
+button{
+  width:100%;
+  padding:14px 16px;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(90deg,var(--gold-dark),#f3d477);
+  color:#231331;
+  font-weight:800;
+  font-size:14px;
+  letter-spacing:.3px;
+  cursor:pointer;
+  margin-top:8px;
+  transition:transform .12s, filter .2s, opacity .2s;
+}
+
+button:hover:not(:disabled){
+  filter:brightness(1.06);
+  transform:translateY(-1px);
+}
+
+button:active:not(:disabled){
+  transform:translateY(0);
+}
+
+button:disabled{
+  opacity:.42;
+  cursor:not-allowed;
+}
+
+.btn-secondary{
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled){
+  background:var(--gold-soft);
+  filter:none;
+}
+
+.status{
+  margin-top:16px;
+  padding:13px 14px;
+  border-radius:12px;
+  display:none;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  white-space:pre-line;
+  text-align:left;
+}
+
+.success{
+  display:block;
+  background:var(--ok-bg);
+  border:1px solid rgba(140,255,180,.35);
+  color:var(--ok-text);
+}
+
+.error{
+  display:block;
+  background:var(--err-bg);
+  border:1px solid rgba(255,163,173,.35);
+  color:var(--err-text);
+}
+
+.info{
+  display:block;
+  background:var(--info-bg);
+  border:1px solid rgba(226,212,255,.22);
+  color:var(--info-text);
+}
+
+.order-summary{
+  margin-top:14px;
+  background:var(--card-2);
+  border:1px solid rgba(229,189,85,.3);
+  border-radius:14px;
+  padding:14px;
+  text-align:left;
+}
+
+.order-row{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:6px 0;
+  font-size:13px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.order-row:last-child{border-bottom:0}
+.order-row span{color:var(--muted)}
+.order-row strong{color:#fff;overflow-wrap:anywhere}
+
 #paypal-button-container{
   margin-top:16px;
-}
-.small{
-  font-size:12px;
-  color:#c6b8d2;
-  margin-top:20px;
-  line-height:1.5;
-}
-a{color:#e5bd55}
-</style>
-</head>
-
-<body>
-<div class="container">
-
-<h1>YuNextPT</h1>
-<h2>Comprar VIP</h2>
-
-<div class="price">6,00 €</div>
-
-<p>Introduz o teu nome de jogador no Minecraft.</p>
-
-<!-- Aqui o jogador escreve o nome no Minecraft (não é a palavra-passe do jogo nem do PayPal) -->
-<input
-  id="nick"
-  type="text"
-  maxlength="16"
-  minlength="3"
-  placeholder="Nome do jogador no Minecraft (ex.: JoaoPT)"
-  autocomplete="off"
->
-
-<div id="turnstile">
-  <div
-    class="cf-turnstile"
-    data-sitekey="0x4AAAAAAHJLii76KBzg8WkO"
-    data-callback="turnstileSuccess"
-    data-expired-callback="turnstileExpired">
-  </div>
-</div>
-
-<button id="searchButton" onclick="searchNick()" disabled>
-  PROCURAR JOGADOR
-</button>
-
-<div id="status" class="status"></div>
-
-<!-- O botão do PayPal aparece depois de confirmar o jogador -->
-<div id="paypal-button-container" hidden></div>
-
-<button id="consultButton" onclick="consultOrder()" hidden>
-  CONSULTAR ENCOMENDA
-</button>
-
-<p class="small">
-  Pagamento seguro pelo PayPal. Depois de confirmar, o VIP fica na fila de entrega do servidor YuNextPT.
-</p>
-
-<p><a href="index.html">Voltar à página inicial</a></p>
-
-</div>
-
-<script>
-// Endereço da API do Worker (não precisas de alterar)
-const API_URL = "https://yunextptapi2.joaopcm1999.workers.dev";
-
-let turnstileToken = "";
-let verifiedNick = "";
-let orderCode = "";
-let paypalRendered = false;
-
-const nickInput = document.getElementById("nick");
-const searchButton = document.getElementById("searchButton");
-const paypalContainer = document.getElementById("paypal-button-container");
-const consultButton = document.getElementById("consultButton");
-const statusBox = document.getElementById("status");
-
-function turnstileSuccess(token){
-  turnstileToken = token;
-  updateButtons();
+  padding:14px;
+  border-radius:14px;
+  background:#fff;
 }
 
-function turnstileExpired(){
-  turnstileToken = "";
-  updateButtons();
-}
-
-function updateButtons(){
-  searchButton.disabled =
-    !/^[a-zA-Z0-9_]{3,16}$/.test(nickInput.value.trim()) ||
-    !turnstileToken;
-}
-
-nickInput.addEventListener("input", () => {
-  verifiedNick = "";
-  paypalContainer.hidden = true;
-  consultButton.hidden = true;
-  statusBox.className = "status";
-  statusBox.textContent = "";
-  updateButtons();
-});
-
-function showStatus(message, type){
-  statusBox.className = "status " + type;
-  statusBox.textContent = message;
-}
-
-function renderPayPalButtons(){
-  if(!window.paypal){
-    showStatus("Não foi possível carregar o PayPal. Tenta atualizar a página.", "error");
-    return;
-  }
-
-  paypalContainer.hidden = false;
-  if(paypalRendered) return;
-  paypalRendered = true;
-
-  paypal.Buttons({
-    style: {
-      layout: "vertical",
-      color: "gold",
-      shape: "rect",
-      label: "paypal"
-    },
-
-    async createOrder(){
-      if(!verifiedNick || !turnstileToken){
-        showStatus("Confirma o nome do jogador e a verificação de segurança antes de pagar.", "error");
-        throw new Error("VERIFICACAO_EM_FALTA");
-      }
-
-      showStatus("A preparar o pagamento no PayPal...", "info");
-
-      const response = await fetch(API_URL + "/paypal/create-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nick: verifiedNick,
-          turnstileToken: turnstileToken
-        })
-      });
-
-      const data = await response.json();
-
-      if(window.turnstile){
-        turnstile.reset();
-      }
-      turnstileToken = "";
-      updateButtons();
-
-      if(!response.ok || !data.paypalOrderId){
-        showStatus(data.erro || "Não foi possível iniciar o pagamento no PayPal.", "error");
-        throw new Error("FALHA_CRIAR_ENCOMENDA");
-      }
-
-      orderCode = data.codigo;
-      return data.paypalOrderId;
-    },
-
-    async onApprove(data){
-      showStatus("A confirmar o pagamento...", "info");
-
-      const response = await fetch(API_URL + "/paypal/capture-order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          paypalOrderId: data.orderID
-        })
-      });
-
-      const result = await response.json();
-
-      if(!response.ok || result.estado !== "PAGO"){
-        showStatus(result.erro || "O pagamento não foi concluído.", "error");
-        return;
-      }
-
-      orderCode = result.codigo || orderCode;
-      showStatus(
-        "✔ Pagamento confirmado!\n" +
-        "Código: " + orderCode + "\n" +
-        "Jogador: " + verifiedNick + "\n" +
-        "Estado: PAGO (VIP na fila de entrega)",
-        "success"
-      );
-      consultButton.hidden = false;
-    },
-
-    onCancel(){
-      showStatus("Pagamento cancelado no PayPal.", "info");
-    },
-
-    onError(){
-      showStatus("Ocorreu um erro no botão do PayPal. Tenta novamente.", "error");
-    }
-  }).render("#paypal-button-container");
-}
-
-async function searchNick(){
-  const nick = nickInput.value.trim();
-
-  if(!turnstileToken){
-    showStatus("Completa a verificação de segurança.", "error");
-    return;
-  }
-
-  searchButton.disabled = true;
-  paypalContainer.hidden = true;
-
-  try{
-    const response = await fetch(
-      API_URL + "/player?nick=" + encodeURIComponent(nick)
-    );
-    const data = await response.json();
-
-    if(data.encontrado){
-      verifiedNick = data.nick;
-      showStatus("✔ Jogador confirmado! Já podes pagar com o PayPal abaixo.", "success");
-      renderPayPalButtons();
-    }else{
-      verifiedNick = "";
-      showStatus("✘ Jogador não encontrado!", "error");
-    }
-  }catch(error){
-    showStatus("Erro de ligação ao servidor. Tenta novamente.", "error");
-  }
-
-  updateButtons();
-}
-
-async function consultOrder(){
-  if(!orderCode) return;
-
-  try{
-    const response = await fetch(
-      API_URL + "/order?code=" + encodeURIComponent(orderCode)
-    );
-    const data = await response.json();
-
-    if(data.encontrado){
-      const p = data.pedido;
-      showStatus(
-        "✔ Encomenda encontrada!\n" +
-        "Código: " + p.order_code + "\n" +
-        "Jogador: " + p.player_name + "\n" +
-        "Produto: " + p.product + "\n" +
-        "Preço: " + Number(p.price).toFixed(2) + " €\n" +
-        "Estado: " + p.status + "\n" +
-        "Pagamento: " + p.payment_status + "\n" +
-        "Entrega: " + p.delivery_status,
-        "success"
-      );
-    }else{
-      showStatus("Encomenda não encontrada.", "error");
-    }
-  }catch(error){
-    showStatus("Erro ao consultar a encomenda.", "error");
-  }
-}
-
-updateButtons();
-</script>
-</body>
-</html>
+.footer{
+  margin-top:2
