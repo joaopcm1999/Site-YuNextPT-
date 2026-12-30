@@ -14,337 +14,63 @@
   --gold:#ffd12e;
   --panel:#210d35;
 }
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html { scroll-behavior:smooth; }
-
-body {
-  background:var(--dark);
-  color:white;
-  font-family:Arial,sans-serif;
-}
-
-a {
-  color:white;
-  text-decoration:none;
-}
-
-button {
-  cursor:pointer;
-  font-weight:bold;
-}
-
-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-}
-
-header {
-  background:#160525;
-  border-bottom:2px solid #8e20dc;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-nav {
-  max-width:1200px;
-  margin:auto;
-  padding:16px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-}
-
-.logo {
-  font-size:23px;
-  font-weight:900;
-}
-
-.logo span { color:var(--gold); }
-
-.links {
-  display:flex;
-  gap:18px;
-  flex-wrap:wrap;
-  font-size:14px;
-  font-weight:bold;
-}
-
-.links a:hover { color:var(--gold); }
-
-.hero {
-  min-height:440px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:40px 15px;
-  background:linear-gradient(#10051e33,#10051e 100%),url("banner.png") center 40%/cover no-repeat;
-}
-
-.hero h1 {
-  font-size:clamp(42px,9vw,82px);
-  text-shadow:0 0 25px #a000ff;
-}
-
-.hero h1 span {
-  display:block;
-  color:var(--gold);
-  font-size:.65em;
-}
-
-.hero p {
-  margin-top:12px;
-  font-weight:bold;
-  letter-spacing:2px;
-}
-
-.status {
-  display:inline-flex;
-  gap:10px;
-  flex-wrap:wrap;
-  justify-content:center;
-  margin:25px 0 15px;
-  padding:13px 18px;
-  background:#180827;
-  border:1px solid #a000ff;
-  border-radius:12px;
-}
-
-.dot {
-  width:10px;
-  height:10px;
-  background:orange;
-  border-radius:50%;
-  display:inline-block;
-}
-
-.btn {
-  display:inline-block;
-  padding:13px 20px;
-  border:none;
-  border-radius:9px;
-  background:linear-gradient(135deg,#c000ff,#7214ce);
-  color:white;
-  font-weight:bold;
-  margin:5px;
-}
-
-.btn.gold {
-  background:linear-gradient(135deg,#ffe15b,#f0a900);
-  color:#251000;
-}
-
-.btn:hover { filter:brightness(1.2); }
-
-.container {
-  max-width:1200px;
-  margin:auto;
-  padding:20px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-}
-
-.panel {
-  background:linear-gradient(145deg,#28103e,#160923);
-  border:1px solid #8527d5;
-  border-radius:15px;
-  padding:20px;
-  box-shadow:0 8px 25px #0006;
-}
-
-.panel h2 {
-  color:var(--gold);
-  margin-bottom:15px;
-}
-
-.description {
-  color:#d7c6e8;
-  font-size:14px;
-  line-height:1.6;
-  margin-bottom:12px;
-}
-
-.jobs {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-
-.job {
-  background:#200d34;
-  border:1px solid #8d32d5;
-  border-radius:8px;
-  padding:12px 4px;
-  text-align:center;
-  font-size:13px;
-  font-weight:bold;
-}
-
-.job span {
-  display:block;
-  font-size:25px;
-  margin-bottom:5px;
-}
-
-.job:hover { background:#54177e; }
-
-.vip-list {
-  list-style:none;
-  line-height:2;
-  color:#e8d9f5;
-  text-align:left;
-  margin:15px 0;
-}
-
-.vip-list li::before {
-  content:"✔ ";
-  color:var(--gold);
-}
-
-.price {
-  font-size:34px;
-  font-weight:900;
-  color:var(--gold);
-  margin:15px;
-}
-
-.info-row {
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  border-bottom:1px solid #47275d;
-  padding:12px 0;
-  font-size:14px;
-}
-
-.online { color:#50ff83; }
-
-.ip {
-  font-family:monospace;
-  color:#e5aaff;
-  word-break:break-all;
-}
-
-.center { text-align:center; }
-
-.notice {
-  font-size:12px;
-  color:#bcaacb;
-  line-height:1.5;
-  margin-top:12px;
-}
-
-.nick-box {
-  margin:18px 0;
-  padding:15px;
-  background:#180827;
-  border:1px solid #8d32d5;
-  border-radius:12px;
-  text-align:left;
-}
-
-.nick-box label {
-  display:block;
-  margin-bottom:9px;
-  font-weight:bold;
-  color:var(--gold);
-}
-
-.nick-box input {
-  width:100%;
-  padding:14px;
-  border:1px solid #a000ff;
-  border-radius:8px;
-  background:#10051e;
-  color:white;
-  font-size:16px;
-  outline:none;
-}
-
-.nick-box input:focus { border-color:var(--gold); }
-
-#nickMessage,
-#orderMessage {
-  font-size:13px;
-  margin-top:10px;
-  line-height:1.5;
-}
-
-.order-box {
-  margin-top:18px;
-  padding:15px;
-  border:1px solid #a000ff;
-  background:#180827;
-  border-radius:12px;
-}
-
-.order-box h3 {
-  color:var(--gold);
-  margin-bottom:12px;
-}
-
-#turnstileWidget {
-  margin:15px 0;
-  min-height:65px;
-  overflow:hidden;
-}
-
-.order-code {
-  color:var(--gold);
-  font-size:18px;
-  font-weight:bold;
-  overflow-wrap:anywhere;
-  margin-top:8px;
-}
-
-footer {
-  text-align:center;
-  color:#bba8cc;
-  padding:25px;
-  border-top:1px solid #46215f;
-  margin-top:30px;
-}
-
-@media(max-width:850px) {
-  .grid { grid-template-columns:1fr; }
-
-  nav { justify-content:center; }
-
-  .links { justify-content:center; }
-
-  .hero { min-height:390px; }
-}
-
-@media(max-width:430px) {
-  .links {
-    gap:12px;
-    font-size:13px;
-  }
-
-  .panel { padding:15px; }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:white;font-family:Arial,sans-serif}
+a{color:white;text-decoration:none}
+button{cursor:pointer;font-weight:bold}
+button:disabled{opacity:.5;cursor:not-allowed}
+header{background:#160525;border-bottom:2px solid #8e20dc;position:sticky;top:0;z-index:10}
+nav{max-width:1200px;margin:auto;padding:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:900}
+.logo span{color:var(--gold)}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:bold}
+.links a:hover{color:var(--gold)}
+.hero{min-height:440px;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px 15px;background:linear-gradient(#10051e33,#10051e 100%),url("banner.png") center 40%/cover no-repeat}
+.hero h1{font-size:clamp(42px,9vw,82px);text-shadow:0 0 25px #a000ff}
+.hero h1 span{display:block;color:var(--gold);font-size:.65em}
+.hero p{margin-top:12px;font-weight:bold;letter-spacing:2px}
+.status{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:25px 0 15px;padding:13px 18px;background:#180827;border:1px solid #a000ff;border-radius:12px}
+.dot{width:10px;height:10px;background:orange;border-radius:50%;display:inline-block}
+.btn{display:inline-block;padding:13px 20px;border:none;border-radius:9px;background:linear-gradient(135deg,#c000ff,#7214ce);color:white;font-weight:bold;margin:5px}
+.btn.gold{background:linear-gradient(135deg,#ffe15b,#f0a900);color:#251000}
+.btn:hover{filter:brightness(1.2)}
+.container{max-width:1200px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.panel{background:linear-gradient(145deg,#28103e,#160923);border:1px solid #8527d5;border-radius:15px;padding:20px;box-shadow:0 8px 25px #0006}
+.panel h2{color:var(--gold);margin-bottom:15px}
+.description{color:#d7c6e8;font-size:14px;line-height:1.6;margin-bottom:12px}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.job{background:#200d34;border:1px solid #8d32d5;border-radius:8px;padding:12px 4px;text-align:center;font-size:13px;font-weight:bold}
+.job span{display:block;font-size:25px;margin-bottom:5px}
+.job:hover{background:#54177e}
+.vip-list{list-style:none;line-height:2;color:#e8d9f5;text-align:left;margin:15px 0}
+.vip-list li::before{content:"✔ ";color:var(--gold)}
+.price{font-size:34px;font-weight:900;color:var(--gold);margin:15px}
+.info-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #47275d;padding:12px 0;font-size:14px}
+.online{color:#50ff83}
+.ip{font-family:monospace;color:#e5aaff;word-break:break-all}
+.center{text-align:center}
+.notice{font-size:12px;color:#bcaacb;line-height:1.5;margin-top:12px}
+.nick-box{margin:18px 0;padding:15px;background:#180827;border:1px solid #8d32d5;border-radius:12px;text-align:left}
+.nick-box label{display:block;margin-bottom:9px;font-weight:bold;color:var(--gold)}
+.nick-box input{width:100%;padding:14px;border:1px solid #a000ff;border-radius:8px;background:#10051e;color:white;font-size:16px;outline:none}
+.nick-box input:focus{border-color:var(--gold)}
+#orderMessage{font-size:13px;margin-top:10px;line-height:1.5}
+.order-box{margin-top:18px;padding:15px;border:1px solid #a000ff;background:#180827;border-radius:12px}
+.order-box h3{color:var(--gold);margin-bottom:12px}
+#turnstileWidget{margin:15px 0;min-height:65px;overflow:hidden}
+.order-code{color:var(--gold);font-size:18px;font-weight:bold;overflow-wrap:anywhere;margin-top:8px}
+footer{text-align:center;color:#bba8cc;padding:25px;border-top:1px solid #46215f;margin-top:30px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}nav{justify-content:center}.links{justify-content:center}.hero{min-height:390px}}
+@media(max-width:430px){.links{gap:12px;font-size:13px}.panel{padding:15px}}
 </style>
 </head>
 
 <body>
-
 <header>
 <nav>
   <div class="logo">👑 YuNext<span>PT</span></div>
-
   <div class="links">
     <a href="#inicio">⌂ Início</a>
     <a href="#trabalhos">⚒ Trabalhos</a>
@@ -356,261 +82,191 @@ footer {
 </header>
 
 <main>
-
 <section class="hero" id="inicio">
   <div>
     <h1>YuNextPT <span>SURVIVAL</span></h1>
     <p>JOGA · EXPLORA · EVOLUI</p>
-
     <div class="status">
       <span class="dot" id="dot"></span>
       <b id="serverStatus">A verificar servidor...</b>
       <span id="players"></span>
     </div>
-
     <div>
       <button class="btn" onclick="copyIP()">▣ COPIAR IP</button>
       <a class="btn gold" href="#trabalhos">JUNTA-TE AGORA!</a>
     </div>
-
     <p id="copyMessage" class="notice"></p>
   </div>
 </section>
 
 <div class="container">
-
 <section class="grid">
 
-  <article class="panel" id="trabalhos">
-    <h2>⚒ Trabalhos</h2>
+<article class="panel" id="trabalhos">
+  <h2>⚒ Trabalhos</h2>
+  <p class="description">Escolhe o teu trabalho e começa a ganhar dinheiro!</p>
+  <div class="jobs">
+    <div class="job"><span>⛏️</span>Mineiro</div>
+    <div class="job"><span>🌳</span>Lenhador</div>
+    <div class="job"><span>🌾</span>Agricultor</div>
+    <div class="job"><span>🎣</span>Pescador</div>
+    <div class="job"><span>🏹</span>Caçador</div>
+    <div class="job"><span>⚒️</span>Ferreiro</div>
+    <div class="job"><span>🧪</span>Alquimista</div>
+    <div class="job"><span>🧱</span>Pedreiro</div>
+    <div class="job"><span>✨</span>Encantador</div>
+  </div>
+  <p class="center" style="margin-top:15px">
+    <a class="btn" href="#sobre">Ver trabalhos</a>
+  </p>
+</article>
 
-    <p class="description">
-      Escolhe o teu trabalho e começa a ganhar dinheiro!
-    </p>
+<article class="panel" id="vip">
+  <h2>👑 Loja VIP</h2>
+  <p class="description">Desbloqueia vantagens especiais no YuNextPT Survival!</p>
 
-    <div class="jobs">
-      <div class="job"><span>⛏️</span>Mineiro</div>
-      <div class="job"><span>🌳</span>Lenhador</div>
-      <div class="job"><span>🌾</span>Agricultor</div>
-      <div class="job"><span>🎣</span>Pescador</div>
-      <div class="job"><span>🏹</span>Caçador</div>
-      <div class="job"><span>⚒️</span>Ferreiro</div>
-      <div class="job"><span>🧪</span>Alquimista</div>
-      <div class="job"><span>🧱</span>Pedreiro</div>
-      <div class="job"><span>✨</span>Encantador</div>
-    </div>
+  <ul class="vip-list">
+    <li>Rank VIP no servidor</li>
+    <li>1.000 moedas na economia</li>
+    <li>+1.000 blocos de proteção no GriefPrevention</li>
+    <li>Até 14 homes</li>
+    <li>Comando /fly</li>
+    <li>Comando /anvil</li>
+    <li>Comando /workbench</li>
+    <li>Comando /enderchest</li>
+    <li>Cor especial no nickname</li>
+    <li>Comando /hat</li>
+  </ul>
 
-    <p class="center" style="margin-top:15px">
-      <a class="btn" href="#sobre">Ver trabalhos</a>
-    </p>
-  </article>
+  <div class="center">
+    <div class="price">6,00 €</div>
+    <p>Categoria VIP</p>
+  </div>
 
-  <article class="panel" id="vip">
-    <h2>👑 Loja VIP</h2>
+  <div class="nick-box">
+    <label for="minecraftNick">🎮 Nickname Minecraft</label>
+    <input
+      type="text"
+      id="minecraftNick"
+      maxlength="16"
+      minlength="3"
+      placeholder="Introduz o teu nickname"
+      autocomplete="off"
+      spellcheck="false"
+    >
 
-    <p class="description">
-      Desbloqueia vantagens especiais no YuNextPT Survival!
-    </p>
+    <div class="order-box">
+      <h3>🛒 Comprar VIP</h3>
+      <p class="description">
+        Introduz o teu nickname, confirma que és uma pessoa e continua com o pedido.
+      </p>
 
-    <ul class="vip-list">
-      <li>Rank VIP no servidor</li>
-      <li>1.000 moedas na economia</li>
-      <li>+1.000 blocos de proteção no GriefPrevention</li>
-      <li>Até 14 homes</li>
-      <li>Comando /fly</li>
-      <li>Comando /anvil</li>
-      <li>Comando /workbench</li>
-      <li>Comando /enderchest</li>
-      <li>Cor especial no nickname</li>
-      <li>Comando /hat</li>
-    </ul>
-
-    <div class="center">
-      <div class="price">6,00 €</div>
-      <p>Categoria VIP</p>
-    </div>
-
-    <div class="nick-box">
-
-      <label for="minecraftNick">
-        🎮 O teu nickname Minecraft
-      </label>
-
-      <input
-        type="text"
-        id="minecraftNick"
-        maxlength="16"
-        minlength="3"
-        placeholder="Escreve o teu nickname"
-        autocomplete="off"
-        spellcheck="false"
-      >
+      <div id="turnstileWidget"></div>
 
       <button
         class="btn gold"
-        id="confirmButton"
+        id="createOrderButton"
         type="button"
-        onclick="confirmNick()"
+        onclick="createVIPOrder()"
+        disabled
       >
-        Confirmar nickname
+        Comprar VIP — 6,00 €
       </button>
 
-      <p id="nickMessage" aria-live="polite">
-        Escreve o nome da tua conta Minecraft.
+      <p id="orderMessage" aria-live="polite">
+        Introduz o nickname e conclui a verificação de segurança.
       </p>
 
-      <div class="order-box">
-        <h3>🛒 Criar pedido VIP</h3>
-
-        <p class="description">
-          Primeiro confirma o teu nickname. Depois conclui a verificação de segurança para criar o pedido.
+      <div id="orderResult" hidden>
+        <p>O teu código de pedido:</p>
+        <p class="order-code" id="orderCode"></p>
+        <p class="notice">
+          Guarda este código para consultares o estado do pedido.
         </p>
-
-        <div id="turnstileWidget"></div>
-
-        <button
-          class="btn gold"
-          id="createOrderButton"
-          type="button"
-          onclick="createVIPOrder()"
-          disabled
-        >
-          Criar pedido VIP
-        </button>
-
-        <p id="orderMessage" aria-live="polite">
-          Confirma primeiro o teu nickname.
-        </p>
-
-        <div id="orderResult" hidden>
-          <p>O teu código de pedido:</p>
-          <p class="order-code" id="orderCode"></p>
-          <p class="notice">
-            Guarda este código para consultares o estado do pedido.
-          </p>
-        </div>
       </div>
     </div>
+  </div>
 
-    <p class="notice">
-      A criação do pedido não processa pagamentos nem atribui automaticamente as vantagens.
-      A ativação depende da aprovação do pedido. Qualquer pagamento deverá ser tratado por um adulto responsável.
-    </p>
-  </article>
+  <p class="notice">
+    Nesta fase, o botão regista um pedido PENDENTE. O pagamento PayPal e a ativação automática ainda não estão integrados.
+  </p>
+</article>
 
-  <article class="panel" id="sobre">
-    <h2>ⓘ Informações do Servidor</h2>
-
-    <div class="info-row">
-      <span>Estado:</span>
-      <b class="online" id="state2">A verificar</b>
-    </div>
-
-    <div class="info-row">
-      <span>Jogadores:</span>
-      <b id="count2">—</b>
-    </div>
-
-    <div class="info-row">
-      <span>Versão:</span>
-      <b>1.21.11</b>
-    </div>
-
-    <div class="info-row">
-      <span>IP:</span>
-      <b class="ip">yunextpt.cubixgg.com</b>
-    </div>
-
-    <button class="btn" onclick="copyIP()">
-      Copiar endereço IP
-    </button>
-  </article>
+<article class="panel" id="sobre">
+  <h2>ⓘ Informações do Servidor</h2>
+  <div class="info-row"><span>Estado:</span><b class="online" id="state2">A verificar</b></div>
+  <div class="info-row"><span>Jogadores:</span><b id="count2">—</b></div>
+  <div class="info-row"><span>Versão:</span><b>1.21.11</b></div>
+  <div class="info-row"><span>IP:</span><b class="ip">yunextpt.cubixgg.com</b></div>
+  <button class="btn" onclick="copyIP()">Copiar endereço IP</button>
+</article>
 
 </section>
 
 <section class="panel center" id="ranking" style="margin-top:20px">
-
   <h2>🏆 YuNextPT Survival</h2>
-
   <p class="description">
-    Onde a diversão nunca acaba!
-    Entra no servidor e começa a construir a tua história.
+    Onde a diversão nunca acaba! Entra no servidor e começa a construir a tua história.
   </p>
-
-  <button class="btn gold" onclick="copyIP()">
-    Junta-te agora!
-  </button>
-
+  <button class="btn gold" onclick="copyIP()">Junta-te agora!</button>
 </section>
-
 </div>
 </main>
 
-<footer>
-  © 2026 YuNextPT Survival · Todos os direitos reservados
-</footer>
+<footer>© 2026 YuNextPT Survival · Todos os direitos reservados</footer>
 
 <script>
 const SERVER_IP = "yunextpt.cubixgg.com";
-
-const API_URL =
-  "https://yunextptapi2.joaopcm1999.workers.dev";
-
-const TURNSTILE_SITE_KEY =
-  "0x4AAAAAAHJLii76KBzg8WkO";
+const API_URL = "https://yunextptapi2.joaopcm1999.workers.dev";
+const TURNSTILE_SITE_KEY = "0x4AAAAAAHJLii76KBzg8WkO";
 
 let turnstileWidgetId = null;
 let turnstileToken = "";
-let confirmedNick = "";
 let orderCreated = false;
+let orderInProgress = false;
 
 function updateOrderButton() {
   const button = document.getElementById("createOrderButton");
+  const nick = document.getElementById("minecraftNick").value.trim();
+  const validNick = /^[A-Za-z0-9_]{3,16}$/.test(nick);
 
   button.disabled = !(
-    confirmedNick &&
+    validNick &&
     turnstileToken &&
-    !orderCreated
+    !orderCreated &&
+    !orderInProgress
   );
 }
 
 window.onTurnstileLoad = function() {
   const widget = document.getElementById("turnstileWidget");
-
   if (!widget || turnstileWidgetId !== null) return;
 
   turnstileWidgetId = turnstile.render(widget, {
     sitekey: TURNSTILE_SITE_KEY,
-
     callback: function(token) {
       turnstileToken = token;
       updateOrderButton();
-
       document.getElementById("orderMessage").textContent =
-        "Verificação concluída. Já podes criar o pedido.";
+        "Verificação concluída. Já podes continuar.";
     },
-
     "expired-callback": function() {
       turnstileToken = "";
       updateOrderButton();
-
       document.getElementById("orderMessage").textContent =
         "A verificação expirou. Confirma novamente.";
     },
-
     "error-callback": function() {
       turnstileToken = "";
       updateOrderButton();
-
       document.getElementById("orderMessage").textContent =
-        "Erro na verificação de segurança. Atualiza a página e tenta novamente.";
+        "Erro na verificação. Atualiza a página e tenta novamente.";
     }
   });
 };
 
 async function copyIP() {
   const message = document.getElementById("copyMessage");
-
   try {
     await navigator.clipboard.writeText(SERVER_IP);
     message.textContent = "IP copiado! Cola-o no Minecraft.";
@@ -619,118 +275,61 @@ async function copyIP() {
   }
 }
 
-async function confirmNick() {
-  const input = document.getElementById("minecraftNick");
-  const message = document.getElementById("nickMessage");
-  const button = document.getElementById("confirmButton");
-
-  const nick = input.value.trim();
-  const valid = /^[A-Za-z0-9_]{3,16}$/.test(nick);
-
-  if (!nick) {
-    message.style.color = "#ff7777";
-    message.textContent = "Escreve primeiro o teu nickname.";
-    return;
-  }
-
-  if (!valid) {
-    message.style.color = "#ff7777";
-    message.textContent =
-      "Nickname inválido. Usa 3 a 16 letras, números ou _.";
-    return;
-  }
-
-  confirmedNick = "";
-  updateOrderButton();
-
-  button.disabled = true;
-  button.textContent = "A verificar...";
-
-  message.style.color = "#e5aaff";
-  message.textContent =
-    "A consultar o registo do YuNextPT...";
-
-  try {
-    const response = await fetch(
-      API_URL + "/player?nick=" + encodeURIComponent(nick)
-    );
-
-    const data = await response.json();
-
-    if (response.ok && data.encontrado === true) {
-      confirmedNick = data.nick;
-
-      message.style.color = "#50ff83";
-      message.textContent =
-        "✔ Jogador confirmado! " +
-        data.nick +
-        " já entrou no servidor YuNextPT.";
-
-    } else if (response.ok && data.encontrado === false) {
-      message.style.color = "#ff7777";
-      message.textContent =
-        "✖ Este nickname ainda não consta no registo do YuNextPT. Entra primeiro no servidor!";
-
-    } else {
-      throw new Error(data.erro || "Erro na API");
-    }
-
-  } catch (error) {
-    console.error("Erro ao verificar nickname:", error);
-
-    message.style.color = "#ffb347";
-    message.textContent =
-      "Não foi possível verificar agora. Tenta novamente dentro de momentos.";
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "Confirmar nickname";
-    updateOrderButton();
-  }
-}
-
 document.getElementById("minecraftNick").addEventListener("input", function() {
-  confirmedNick = "";
   orderCreated = false;
-
-  document.getElementById("nickMessage").style.color = "#bcaacb";
-  document.getElementById("nickMessage").textContent =
-    "Nickname alterado. Confirma novamente.";
-
-  document.getElementById("orderMessage").textContent =
-    "Confirma primeiro o teu nickname.";
-
   document.getElementById("orderResult").hidden = true;
-
+  document.getElementById("orderMessage").textContent =
+    "Nickname alterado. O jogador será verificado ao continuar.";
   updateOrderButton();
 });
 
 async function createVIPOrder() {
   const button = document.getElementById("createOrderButton");
   const message = document.getElementById("orderMessage");
+  const nick = document.getElementById("minecraftNick").value.trim();
 
-  if (!confirmedNick) {
-    message.textContent = "Confirma primeiro o teu nickname.";
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
+    message.style.color = "#ff7777";
+    message.textContent = "Nickname inválido. Usa 3 a 16 letras, números ou _.";
     return;
   }
 
   if (!turnstileToken) {
-    message.textContent = "Conclui primeiro a verificação de segurança.";
+    message.style.color = "#ff7777";
+    message.textContent = "Conclui primeiro a verificação anti-robô.";
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "A criar pedido...";
+  if (orderInProgress || orderCreated) return;
 
+  orderInProgress = true;
+  updateOrderButton();
+  button.textContent = "A verificar jogador...";
   message.style.color = "#e5aaff";
-  message.textContent = "A registar o teu pedido VIP...";
+  message.textContent = "A consultar o registo do YuNextPT...";
 
   try {
+    const playerResponse = await fetch(
+      API_URL + "/player?nick=" + encodeURIComponent(nick)
+    );
+    const playerData = await playerResponse.json();
+
+    if (!playerResponse.ok) {
+      throw new Error(playerData.erro || "Não foi possível verificar o jogador.");
+    }
+
+    if (playerData.encontrado !== true) {
+      throw new Error("Este nickname ainda não consta no registo do YuNextPT. Entra primeiro no servidor!");
+    }
+
+    const confirmedNick = playerData.nick || nick;
+
+    button.textContent = "A criar pedido...";
+    message.textContent = "Jogador confirmado. A registar o pedido VIP...";
+
     const response = await fetch(API_URL + "/create-order", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
         nick: confirmedNick,
         turnstileToken: turnstileToken
@@ -740,37 +339,29 @@ async function createVIPOrder() {
     const data = await response.json();
 
     if (!response.ok || !data.sucesso) {
-      throw new Error(
-        data.erro || data.mensagem || "Não foi possível criar o pedido."
-      );
+      throw new Error(data.erro || data.mensagem || "Não foi possível criar o pedido.");
     }
 
     orderCreated = true;
-
-    document.getElementById("orderCode").textContent =
-      data.pedido.codigo;
-
+    document.getElementById("orderCode").textContent = data.pedido.codigo;
     document.getElementById("orderResult").hidden = false;
 
     message.style.color = "#50ff83";
     message.textContent =
-      "✔ Pedido criado com sucesso! Estado: " +
-      data.pedido.estado;
+      "✔ Pedido criado para " + confirmedNick +
+      "! Estado: " + data.pedido.estado;
 
     button.textContent = "Pedido criado";
 
   } catch (error) {
-    console.error("Erro ao criar pedido VIP:", error);
-
+    console.error("Erro no pedido VIP:", error);
     message.style.color = "#ff7777";
-    message.textContent = error.message ||
-      "Erro ao criar pedido. Tenta novamente.";
-
-    button.textContent = "Criar pedido VIP";
+    message.textContent = error.message || "Erro ao criar pedido. Tenta novamente.";
+    button.textContent = "Comprar VIP — 6,00 €";
 
   } finally {
-    // O token Turnstile é de utilização única.
     turnstileToken = "";
+    orderInProgress = false;
 
     if (turnstileWidgetId !== null) {
       turnstile.reset(turnstileWidgetId);
@@ -779,7 +370,7 @@ async function createVIPOrder() {
     updateOrderButton();
 
     if (!orderCreated) {
-      button.textContent = "Criar pedido VIP";
+      button.textContent = "Comprar VIP — 6,00 €";
     }
   }
 }
@@ -795,7 +386,6 @@ async function checkServer() {
     const response = await fetch(
       "https://api.mcstatus.io/v2/status/java/" + SERVER_IP
     );
-
     if (!response.ok) throw new Error("Erro");
 
     const data = await response.json();
@@ -803,15 +393,9 @@ async function checkServer() {
     if (data.online) {
       status.textContent = "Servidor Online!";
       status2.textContent = "Online";
-
-      players.textContent =
-        data.players.online + " jogadores online";
-
-      count2.textContent =
-        data.players.online + " / " + data.players.max;
-
+      players.textContent = data.players.online + " jogadores online";
+      count2.textContent = data.players.online + " / " + data.players.max;
       dot.style.background = "#39ef78";
-
     } else {
       status.textContent = "Servidor Offline";
       status2.textContent = "Offline";
@@ -819,7 +403,6 @@ async function checkServer() {
       count2.textContent = "0";
       dot.style.background = "#ff4545";
     }
-
   } catch (error) {
     status.textContent = "Estado indisponível";
     status2.textContent = "Indisponível";
@@ -838,6 +421,5 @@ setInterval(checkServer, 60000);
   async
   defer>
 </script>
-
 </body>
 </html>
