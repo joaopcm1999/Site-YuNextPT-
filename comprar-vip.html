@@ -6,7 +6,11 @@
 <meta name="theme-color" content="#160526">
 <title>Comprar VIP - YuNextPT</title>
 
+<!-- Verificação anti-bot (usa apenas a chave pública do Turnstile) -->
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<!-- Botão do PayPal (já tem o teu ID de cliente colocado; não metas aqui a senha secreta) -->
+<script src="https://www.paypal.com/sdk/js?client-id=Afjw_8jANP26_ajpG_x8Kx8YH1cqQiGOdbpIkpacO1RilXulYxfg1W2yUcXEWMQQP3vhjbOIaSf439ZI&currency=EUR&intent=capture"></script>
 
 <style>
 *{box-sizing:border-box}
@@ -71,6 +75,8 @@ button:disabled{
   border-radius:8px;
   display:none;
   overflow-wrap:anywhere;
+  white-space:pre-line;
+  text-align:left;
 }
 .success{display:block;background:#123d29;color:#8cffb4}
 .error{display:block;background:#481c27;color:#ff9da8}
@@ -79,6 +85,9 @@ button:disabled{
   display:flex;
   justify-content:center;
   margin:16px 0;
+}
+#paypal-button-container{
+  margin-top:16px;
 }
 .small{
   font-size:12px;
@@ -98,14 +107,15 @@ a{color:#e5bd55}
 
 <div class="price">6,00 €</div>
 
-<p>Introduz o teu nickname Minecraft.</p>
+<p>Introduz o teu nome de jogador no Minecraft.</p>
 
+<!-- Aqui o jogador escreve o nome no Minecraft (não é a palavra-passe do jogo nem do PayPal) -->
 <input
   id="nick"
   type="text"
   maxlength="16"
   minlength="3"
-  placeholder="Nickname Minecraft"
+  placeholder="Nome do jogador no Minecraft (ex.: JoaoPT)"
   autocomplete="off"
 >
 
@@ -119,22 +129,20 @@ a{color:#e5bd55}
 </div>
 
 <button id="searchButton" onclick="searchNick()" disabled>
-  PROCURAR NICK
+  PROCURAR JOGADOR
 </button>
 
 <div id="status" class="status"></div>
 
-<button id="orderButton" onclick="createTestOrder()" hidden disabled>
-  CRIAR ENCOMENDA DE TESTE
-</button>
+<!-- O botão do PayPal aparece depois de confirmar o jogador -->
+<div id="paypal-button-container" hidden></div>
 
 <button id="consultButton" onclick="consultOrder()" hidden>
   CONSULTAR ENCOMENDA
 </button>
 
 <p class="small">
-  Modo de testes. Nenhum pagamento será efetuado.
-  A criação da encomenda não atribui automaticamente o VIP.
+  Pagamento seguro pelo PayPal. Depois de confirmar, o VIP fica na fila de entrega do servidor YuNextPT.
 </p>
 
 <p><a href="index.html">Voltar à página inicial</a></p>
@@ -142,15 +150,17 @@ a{color:#e5bd55}
 </div>
 
 <script>
+// Endereço da API do Worker (não precisas de alterar)
 const API_URL = "https://yunextptapi2.joaopcm1999.workers.dev";
 
 let turnstileToken = "";
 let verifiedNick = "";
 let orderCode = "";
+let paypalRendered = false;
 
 const nickInput = document.getElementById("nick");
 const searchButton = document.getElementById("searchButton");
-const orderButton = document.getElementById("orderButton");
+const paypalContainer = document.getElementById("paypal-button-container");
 const consultButton = document.getElementById("consultButton");
 const statusBox = document.getElementById("status");
 
@@ -170,18 +180,109 @@ function updateButtons(){
     !turnstileToken;
 }
 
-nickInput.addEventListener("input",()=>{
+nickInput.addEventListener("input", () => {
   verifiedNick = "";
-  orderButton.hidden = true;
+  paypalContainer.hidden = true;
   consultButton.hidden = true;
   statusBox.className = "status";
   statusBox.textContent = "";
   updateButtons();
 });
 
-function showStatus(message,type){
+function showStatus(message, type){
   statusBox.className = "status " + type;
   statusBox.textContent = message;
+}
+
+function renderPayPalButtons(){
+  if(!window.paypal){
+    showStatus("Não foi possível carregar o PayPal. Tenta atualizar a página.", "error");
+    return;
+  }
+
+  paypalContainer.hidden = false;
+  if(paypalRendered) return;
+  paypalRendered = true;
+
+  paypal.Buttons({
+    style: {
+      layout: "vertical",
+      color: "gold",
+      shape: "rect",
+      label: "paypal"
+    },
+
+    async createOrder(){
+      if(!verifiedNick || !turnstileToken){
+        showStatus("Confirma o nome do jogador e a verificação de segurança antes de pagar.", "error");
+        throw new Error("VERIFICACAO_EM_FALTA");
+      }
+
+      showStatus("A preparar o pagamento no PayPal...", "info");
+
+      const response = await fetch(API_URL + "/paypal/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nick: verifiedNick,
+          turnstileToken: turnstileToken
+        })
+      });
+
+      const data = await response.json();
+
+      if(window.turnstile){
+        turnstile.reset();
+      }
+      turnstileToken = "";
+      updateButtons();
+
+      if(!response.ok || !data.paypalOrderId){
+        showStatus(data.erro || "Não foi possível iniciar o pagamento no PayPal.", "error");
+        throw new Error("FALHA_CRIAR_ENCOMENDA");
+      }
+
+      orderCode = data.codigo;
+      return data.paypalOrderId;
+    },
+
+    async onApprove(data){
+      showStatus("A confirmar o pagamento...", "info");
+
+      const response = await fetch(API_URL + "/paypal/capture-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          paypalOrderId: data.orderID
+        })
+      });
+
+      const result = await response.json();
+
+      if(!response.ok || result.estado !== "PAGO"){
+        showStatus(result.erro || "O pagamento não foi concluído.", "error");
+        return;
+      }
+
+      orderCode = result.codigo || orderCode;
+      showStatus(
+        "✔ Pagamento confirmado!\n" +
+        "Código: " + orderCode + "\n" +
+        "Jogador: " + verifiedNick + "\n" +
+        "Estado: PAGO (VIP na fila de entrega)",
+        "success"
+      );
+      consultButton.hidden = false;
+    },
+
+    onCancel(){
+      showStatus("Pagamento cancelado no PayPal.", "info");
+    },
+
+    onError(){
+      showStatus("Ocorreu um erro no botão do PayPal. Tenta novamente.", "error");
+    }
+  }).render("#paypal-button-container");
 }
 
 async function searchNick(){
@@ -193,101 +294,40 @@ async function searchNick(){
   }
 
   searchButton.disabled = true;
-  orderButton.hidden = true;
+  paypalContainer.hidden = true;
 
   try{
     const response = await fetch(
       API_URL + "/player?nick=" + encodeURIComponent(nick)
     );
-
     const data = await response.json();
 
     if(data.encontrado){
       verifiedNick = data.nick;
-      showStatus("✔ Nick correto e autenticado!", "success");
-      orderButton.hidden = false;
-      orderButton.disabled = false;
+      showStatus("✔ Jogador confirmado! Já podes pagar com o PayPal abaixo.", "success");
+      renderPayPalButtons();
     }else{
       verifiedNick = "";
-      showStatus("✘ Nick errado!", "error");
+      showStatus("✘ Jogador não encontrado!", "error");
     }
-
   }catch(error){
-    showStatus("Erro de ligação à API. Tenta novamente.", "error");
+    showStatus("Erro de ligação ao servidor. Tenta novamente.", "error");
   }
 
-  searchButton.disabled = false;
-}
-
-async function createTestOrder(){
-  if(!verifiedNick || !turnstileToken){
-    showStatus("Volta a verificar o nickname e a segurança.", "error");
-    return;
-  }
-
-  orderButton.disabled = true;
-
-  try{
-    const response = await fetch(API_URL + "/create-order",{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json"
-      },
-      body:JSON.stringify({
-        nick:verifiedNick,
-        turnstileToken:turnstileToken
-      })
-    });
-
-    const data = await response.json();
-
-    if(!response.ok || !data.sucesso){
-      showStatus(data.erro || data.mensagem || "Não foi possível criar a encomenda.", "error");
-      orderButton.disabled = false;
-      return;
-    }
-
-    orderCode = data.pedido.codigo;
-
-    showStatus(
-      "✔ Encomenda de teste criada!\n" +
-      "Código: " + orderCode + "\n" +
-      "Jogador: " + data.pedido.jogador + "\n" +
-      "Produto: " + data.pedido.produto + "\n" +
-      "Preço: " + Number(data.pedido.preco).toFixed(2) + " €\n" +
-      "Estado: " + data.pedido.estado + "\n" +
-      "Pagamento: " + data.pedido.pagamento,
-      "success"
-    );
-
-    consultButton.hidden = false;
-
-  }catch(error){
-    showStatus("Erro ao comunicar com a API.", "error");
-    orderButton.disabled = false;
-  }
-
-  if(window.turnstile){
-    turnstile.reset();
-  }
-
-  turnstileToken = "";
   updateButtons();
 }
 
 async function consultOrder(){
-  if(!orderCode)return;
+  if(!orderCode) return;
 
   try{
     const response = await fetch(
       API_URL + "/order?code=" + encodeURIComponent(orderCode)
     );
-
     const data = await response.json();
 
     if(data.encontrado){
       const p = data.pedido;
-
       showStatus(
         "✔ Encomenda encontrada!\n" +
         "Código: " + p.order_code + "\n" +
@@ -295,13 +335,13 @@ async function consultOrder(){
         "Produto: " + p.product + "\n" +
         "Preço: " + Number(p.price).toFixed(2) + " €\n" +
         "Estado: " + p.status + "\n" +
-        "Pagamento: " + p.payment_status,
+        "Pagamento: " + p.payment_status + "\n" +
+        "Entrega: " + p.delivery_status,
         "success"
       );
     }else{
       showStatus("Encomenda não encontrada.", "error");
     }
-
   }catch(error){
     showStatus("Erro ao consultar a encomenda.", "error");
   }
