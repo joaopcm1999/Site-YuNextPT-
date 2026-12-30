@@ -1,440 +1,364 @@
-
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#160526">
-<title>Administração | YuNextPT</title>
+<title>YuNextPT | Administração</title>
 
 <style>
-:root {
-  --bg: #100819;
-  --panel: #1d1029;
-  --panel2: #291637;
-  --gold: #f5bd45;
-  --text: #fff;
-  --muted: #b9a9c5;
-  --green: #39d98a;
-  --red: #ff626f;
+* {
+  box-sizing: border-box;
 }
-* { box-sizing: border-box; }
+
 body {
   margin: 0;
-  background: radial-gradient(circle at top, #321449, var(--bg) 60%);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+  padding: 20px;
   min-height: 100vh;
+  background: #10051b;
+  color: #fff;
+  font-family: Arial, sans-serif;
 }
-header {
-  padding: 22px 16px;
+
+.container {
+  max-width: 950px;
+  margin: 35px auto;
+}
+
+h1 {
+  color: #c084fc;
   text-align: center;
-  border-bottom: 1px solid #493054;
+  font-size: 30px;
 }
-header h1 {
-  margin: 0;
-  color: var(--gold);
-  font-size: 25px;
+
+.subtitle {
+  text-align: center;
+  color: #b9a7c9;
+  margin-bottom: 30px;
 }
-header p {
-  color: var(--muted);
-  margin: 8px 0 0;
-}
-main {
-  width: min(1100px, 94%);
-  margin: 25px auto;
-}
+
 .panel {
-  background: var(--panel);
-  border: 1px solid #493054;
+  background: #20102e;
+  border: 1px solid #492568;
   border-radius: 15px;
   padding: 20px;
   margin-bottom: 20px;
-  box-shadow: 0 10px 30px #0005;
 }
-h2 {
-  margin-top: 0;
-  color: var(--gold);
-}
+
 input, select, button {
-  font: inherit;
-  border-radius: 9px;
-  padding: 12px;
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #593477;
+  font-size: 15px;
 }
+
 input, select {
-  width: 100%;
-  background: #100819;
-  border: 1px solid #654477;
+  background: #12091c;
   color: white;
-  margin: 6px 0 12px;
 }
+
 button {
-  border: 0;
-  cursor: pointer;
+  background: #8b35cf;
+  color: white;
+  border: none;
   font-weight: bold;
-  transition: .2s;
+  cursor: pointer;
 }
-button:hover { filter: brightness(1.12); }
-.primary {
-  background: var(--gold);
-  color: #251400;
-  width: 100%;
+
+button:hover {
+  background: #a855f7;
 }
+
 .secondary {
-  background: #56336b;
-  color: white;
+  background: #38204b;
 }
-.danger {
-  background: #852d42;
-  color: white;
-}
-.success {
-  background: #176d4b;
-  color: white;
-}
-.hidden { display: none !important; }
+
 .message {
   margin-top: 12px;
-  color: var(--muted);
+  color: #fca5a5;
   overflow-wrap: anywhere;
 }
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+
+.success {
+  color: #86efac;
 }
+
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
-  margin: 18px 0;
 }
+
 .stat {
-  background: var(--panel2);
-  padding: 16px;
-  border-radius: 12px;
+  background: #170b22;
+  padding: 15px;
+  border-radius: 10px;
   text-align: center;
 }
+
 .stat strong {
   display: block;
-  font-size: 25px;
-  color: var(--gold);
+  color: #c084fc;
+  font-size: 23px;
+  margin-top: 8px;
 }
-.stat span {
-  color: var(--muted);
-  font-size: 13px;
-}
-.orders {
-  display: grid;
-  gap: 12px;
-}
+
 .order {
-  background: var(--panel2);
-  border: 1px solid #50345e;
+  background: #170b22;
+  border: 1px solid #43245b;
+  border-radius: 10px;
   padding: 16px;
-  border-radius: 12px;
-}
-.order-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.order h3 {
-  margin: 0 0 10px;
-  color: var(--gold);
-}
-.details {
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 14px;
+  margin-top: 12px;
   overflow-wrap: anywhere;
 }
-.status {
-  display: inline-block;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
-  background: #55415f;
+
+.order h3 {
+  color: #d8b4fe;
+  margin-top: 0;
 }
-.status.PENDENTE { color: #ffd36b; }
-.status.APROVADO, .status.CONCLUIDO { color: var(--green); }
-.status.CANCELADO { color: var(--red); }
+
+.order small {
+  color: #b9a7c9;
+}
+
+.hidden {
+  display: none;
+}
+
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
-.actions button { flex: 1; min-width: 100px; }
-.empty, .error {
-  padding: 20px;
-  text-align: center;
-  color: var(--muted);
-}
-.error { color: var(--red); }
-@media(max-width:600px) {
-  .stats { grid-template-columns: 1fr; }
-  .panel { padding: 15px; }
+
+@media(max-width: 500px) {
+  body {
+    padding: 12px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .actions {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
 
 <body>
-<header>
-  <h1>YuNextPT</h1>
-  <p>Painel de Administração</p>
-</header>
 
-<main>
+<div class="container">
 
-<section class="panel" id="loginPanel">
-  <h2>🔐 Acesso administrativo</h2>
-  <label for="token">Token de administrador</label>
-  <input id="token" type="password" placeholder="Introduz o ADMIN_TOKEN">
-  <button class="primary" id="loginBtn">Entrar no painel</button>
+<h1>YuNextPT</h1>
+<p class="subtitle">Painel de Administração</p>
+
+<section class="panel" id="login">
+  <h2>Autenticação</h2>
+  <p>Introduz o teu token de administração.</p>
+
+  <input
+    type="password"
+    id="token"
+    placeholder="ADMIN_TOKEN"
+    autocomplete="off"
+  >
+
+  <button onclick="loginAdmin()">ENTRAR</button>
   <p class="message" id="loginMessage"></p>
 </section>
 
 <section id="dashboard" class="hidden">
 
   <div class="panel">
-    <div class="topbar">
-      <div>
-        <h2>Encomendas VIP</h2>
-        <p class="message">Gestão das encomendas do YuNextPT.</p>
-      </div>
-      <button class="secondary" id="refreshBtn">↻ Atualizar</button>
-      <button class="danger" id="logoutBtn">Sair</button>
-    </div>
+    <h2>Visão geral</h2>
 
     <div class="stats">
       <div class="stat">
-        <strong id="totalCount">0</strong>
-        <span>Total apresentado</span>
+        Total de encomendas
+        <strong id="total">0</strong>
       </div>
+
       <div class="stat">
-        <strong id="pendingCount">0</strong>
-        <span>Pendentes</span>
-      </div>
-      <div class="stat">
-        <strong id="paidCount">0</strong>
-        <span>Concluídos</span>
+        Pendentes
+        <strong id="pending">0</strong>
       </div>
     </div>
 
-    <label for="search">Pesquisar encomendas</label>
-    <input id="search" type="search" placeholder="Nickname ou código...">
-
-    <label for="filter">Filtrar por estado</label>
-    <select id="filter">
-      <option value="TODOS">Todos os estados</option>
-      <option value="PENDENTE">Pendente</option>
-      <option value="EM_ANALISE">Em análise</option>
-      <option value="APROVADO">Aprovado</option>
-      <option value="CONCLUIDO">Concluído</option>
-      <option value="CANCELADO">Cancelado</option>
-    </select>
-
-    <p class="message" id="lastUpdate"></p>
+    <button onclick="loadOrders()">ATUALIZAR ENCOMENDAS</button>
+    <button class="secondary" onclick="logout()">TERMINAR SESSÃO</button>
+    <p id="dashboardMessage" class="message"></p>
   </div>
 
   <div class="panel">
-    <div id="orders" class="orders">
-      <p class="empty">A carregar encomendas...</p>
-    </div>
+    <h2>Pesquisar encomendas</h2>
+    <input
+      id="search"
+      placeholder="Nickname ou código..."
+      oninput="renderOrders()"
+    >
+    <div id="orders"></div>
   </div>
 
 </section>
-</main>
+
+</div>
 
 <script>
-const API = "https://yunextptapi2.joaopcm1999.workers.dev";
+const API =
+  "https://yunextptapi2.joaopcm1999.workers.dev";
 
 let adminToken = "";
 let allOrders = [];
 
-const $ = id => document.getElementById(id);
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-function formatDate(value) {
-  if (!value) return "Não disponível";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "Não disponível"
-    : date.toLocaleString("pt-PT");
-}
-
-async function api(path, options = {}) {
-  const response = await fetch(API + path, {
+async function apiRequest(path, options = {}) {
+  return fetch(API + path, {
     ...options,
     headers: {
-      "Content-Type": "application/json",
       "Authorization": "Bearer " + adminToken,
-      ...options.headers
+      "Content-Type": "application/json",
+      ...(options.headers || {})
     }
   });
-
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(data.erro || "Erro de comunicação com o servidor.");
-  }
-
-  return data;
 }
 
-async function login() {
-  const token = $("token").value.trim();
+async function loginAdmin() {
+  const token = document.getElementById("token").value.trim();
+  const message = document.getElementById("loginMessage");
 
   if (!token) {
-    $("loginMessage").textContent = "Introduz o token.";
+    message.textContent = "Introduz o token.";
     return;
   }
 
   adminToken = token;
-  $("loginMessage").textContent = "A verificar acesso...";
+  message.textContent = "A verificar acesso...";
 
   try {
-    await loadOrders();
+    const response = await apiRequest("/admin/orders");
+    const data = await response.json();
 
-    $("loginPanel").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
-    $("token").value = "";
-    $("loginMessage").textContent = "";
+    if (!response.ok || !data.sucesso) {
+      adminToken = "";
+      message.textContent =
+        data.erro || "Não foi possível autenticar.";
+      return;
+    }
 
-  } catch (error) {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    allOrders = data.pedidos || [];
+    renderOrders();
+
+  } catch {
     adminToken = "";
-    $("loginMessage").textContent = error.message;
+    message.textContent = "Erro de ligação à API.";
   }
-}
-
-function logout() {
-  adminToken = "";
-  allOrders = [];
-  $("dashboard").classList.add("hidden");
-  $("loginPanel").classList.remove("hidden");
-  $("orders").innerHTML = "";
-  $("loginMessage").textContent = "Sessão terminada.";
 }
 
 async function loadOrders() {
-  $("orders").innerHTML = '<p class="empty">A carregar encomendas...</p>';
+  const message = document.getElementById("dashboardMessage");
+  message.textContent = "A carregar...";
 
-  const data = await api("/admin/orders");
+  try {
+    const response = await apiRequest("/admin/orders");
+    const data = await response.json();
 
-  if (!data.sucesso || !Array.isArray(data.pedidos)) {
-    throw new Error("Resposta inválida da API.");
+    if (!response.ok || !data.sucesso) {
+      message.textContent = data.erro || "Erro ao carregar.";
+      return;
+    }
+
+    allOrders = data.pedidos || [];
+    renderOrders();
+    message.textContent = "Encomendas atualizadas.";
+    message.className = "message success";
+
+  } catch {
+    message.textContent = "Erro de ligação.";
   }
-
-  allOrders = data.pedidos;
-
-  $("lastUpdate").textContent =
-    "Última atualização: " + new Date().toLocaleString("pt-PT");
-
-  renderOrders();
 }
 
 function renderOrders() {
-  const search = $("search").value.trim().toLowerCase();
-  const filter = $("filter").value;
+  const container = document.getElementById("orders");
+  const search = document.getElementById("search")
+    .value.toLowerCase().trim();
 
-  const filtered = allOrders.filter(order => {
-    const matchesSearch =
-      String(order.player_name).toLowerCase().includes(search) ||
-      String(order.order_code).toLowerCase().includes(search);
+  const filtered = allOrders.filter(order =>
+    String(order.player_name || "").toLowerCase().includes(search) ||
+    String(order.order_code || "").toLowerCase().includes(search)
+  );
 
-    const matchesStatus =
-      filter === "TODOS" || order.status === filter;
+  document.getElementById("total").textContent =
+    allOrders.length;
 
-    return matchesSearch && matchesStatus;
-  });
-
-  $("totalCount").textContent = allOrders.length;
-  $("pendingCount").textContent =
+  document.getElementById("pending").textContent =
     allOrders.filter(o => o.status === "PENDENTE").length;
-  $("paidCount").textContent =
-    allOrders.filter(o => o.status === "CONCLUIDO").length;
+
+  container.replaceChildren();
 
   if (!filtered.length) {
-    $("orders").innerHTML =
-      '<p class="empty">Não foram encontradas encomendas.</p>';
+    const empty = document.createElement("p");
+    empty.textContent = "Nenhuma encomenda encontrada.";
+    container.appendChild(empty);
     return;
   }
 
-  $("orders").innerHTML = filtered.map(order => {
-    const code = escapeHTML(order.order_code);
-    const nick = escapeHTML(order.player_name);
-    const product = escapeHTML(order.product);
-    const status = escapeHTML(order.status);
+  filtered.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "order";
 
-    return `
-      <article class="order">
-        <div class="order-head">
-          <h3>${nick}</h3>
-          <span class="status ${status}">${status}</span>
-        </div>
+    const title = document.createElement("h3");
+    title.textContent = order.player_name || "Desconhecido";
 
-        <div class="details">
-          <div><b>Código:</b> ${code}</div>
-          <div><b>Produto:</b> ${product}</div>
-          <div><b>Preço:</b> ${Number(order.price).toFixed(2)} €</div>
-          <div><b>Criado:</b> ${formatDate(order.created_at)}</div>
-          <div><b>Atualizado:</b> ${formatDate(order.updated_at)}</div>
-        </div>
+    const details = document.createElement("p");
+    details.textContent =
+      "Código: " + order.order_code +
+      "\nProduto: " + order.product +
+      "\nPreço: " + order.price + " €" +
+      "\nEstado: " + order.status +
+      "\nPagamento: " + order.payment_status;
 
-        <div class="actions">
-          <button class="success"
-            data-code="${code}" data-status="APROVADO">
-            Aprovar
-          </button>
+    details.style.whiteSpace = "pre-line";
 
-          <button class="secondary"
-            data-code="${code}" data-status="EM_ANALISE">
-            Em análise
-          </button>
+    const label = document.createElement("label");
+    label.textContent = "Alterar estado:";
 
-          <button class="danger"
-            data-code="${code}" data-status="CANCELADO">
-            Rejeitar
-          </button>
+    const select = document.createElement("select");
 
-          <button class="secondary"
-            data-code="${code}" data-status="CONCLUIDO">
-            Concluir
-          </button>
-        </div>
-      </article>
-    `;
-  }).join("");
+    ["PENDENTE", "EM_ANALISE", "CANCELADO"].forEach(status => {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status;
+      select.appendChild(option);
+    });
+
+    select.value = order.status;
+
+    const button = document.createElement("button");
+    button.textContent = "GUARDAR ESTADO";
+    button.onclick = () =>
+      updateOrder(order.order_code, select.value, button);
+
+    card.append(title, details, label, select, button);
+    container.appendChild(card);
+  });
 }
 
-async function updateOrder(code, status) {
-  const labels = {
-    APROVADO: "aprovar",
-    EM_ANALISE: "colocar em análise",
-    CANCELADO: "rejeitar",
-    CONCLUIDO: "marcar como concluído"
-  };
-
-  if (!confirm(`Queres ${labels[status]} a encomenda ${code}?`)) {
+async function updateOrder(code, status, button) {
+  if (!confirm("Queres alterar o estado desta encomenda?")) {
     return;
   }
 
+  button.disabled = true;
+  button.textContent = "A guardar...";
+
   try {
-    await api("/admin/order", {
+    const response = await apiRequest("/admin/order", {
       method: "PATCH",
       body: JSON.stringify({
         codigo: code,
@@ -442,521 +366,34 @@ async function updateOrder(code, status) {
       })
     });
 
-    await loadOrders();
-    alert("Estado atualizado com sucesso.");
+    const data = await response.json();
 
-  } catch (error) {
-    alert(error.message);
-  }
-}
-
-$("loginBtn").addEventListener("click", login);
-$("token").addEventListener("keydown", event => {
-  if (event.key === "Enter") login();
-});
-
-$("refreshBtn").addEventListener("click", async () => {
-  try {
-    await loadOrders();
-  } catch (error) {
-    alert(error.message);
-  }
-});
-
-$("logoutBtn").addEventListener("click", logout);
-$("search").addEventListener("input", renderOrders);
-$("filter").addEventListener("change", renderOrders);
-
-$("orders").addEventListener("click", event => {
-  const button = event.target.closest("button[data-code]");
-  if (!button) return;
-
-  updateOrder(
-    button.dataset.code,
-    button.dataset.status
-  );
-});
-</script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="pt-PT">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#160526">
-<title>Administração | YuNextPT</title>
-
-<style>
-:root {
-  --bg: #100819;
-  --panel: #1d1029;
-  --panel2: #291637;
-  --gold: #f5bd45;
-  --text: #fff;
-  --muted: #b9a9c5;
-  --green: #39d98a;
-  --red: #ff626f;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: radial-gradient(circle at top, #321449, var(--bg) 60%);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-}
-header {
-  padding: 22px 16px;
-  text-align: center;
-  border-bottom: 1px solid #493054;
-}
-header h1 {
-  margin: 0;
-  color: var(--gold);
-  font-size: 25px;
-}
-header p {
-  color: var(--muted);
-  margin: 8px 0 0;
-}
-main {
-  width: min(1100px, 94%);
-  margin: 25px auto;
-}
-.panel {
-  background: var(--panel);
-  border: 1px solid #493054;
-  border-radius: 15px;
-  padding: 20px;
-  margin-bottom: 20px;
-  box-shadow: 0 10px 30px #0005;
-}
-h2 {
-  margin-top: 0;
-  color: var(--gold);
-}
-input, select, button {
-  font: inherit;
-  border-radius: 9px;
-  padding: 12px;
-}
-input, select {
-  width: 100%;
-  background: #100819;
-  border: 1px solid #654477;
-  color: white;
-  margin: 6px 0 12px;
-}
-button {
-  border: 0;
-  cursor: pointer;
-  font-weight: bold;
-  transition: .2s;
-}
-button:hover { filter: brightness(1.12); }
-.primary {
-  background: var(--gold);
-  color: #251400;
-  width: 100%;
-}
-.secondary {
-  background: #56336b;
-  color: white;
-}
-.danger {
-  background: #852d42;
-  color: white;
-}
-.success {
-  background: #176d4b;
-  color: white;
-}
-.hidden { display: none !important; }
-.message {
-  margin-top: 12px;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin: 18px 0;
-}
-.stat {
-  background: var(--panel2);
-  padding: 16px;
-  border-radius: 12px;
-  text-align: center;
-}
-.stat strong {
-  display: block;
-  font-size: 25px;
-  color: var(--gold);
-}
-.stat span {
-  color: var(--muted);
-  font-size: 13px;
-}
-.orders {
-  display: grid;
-  gap: 12px;
-}
-.order {
-  background: var(--panel2);
-  border: 1px solid #50345e;
-  padding: 16px;
-  border-radius: 12px;
-}
-.order-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.order h3 {
-  margin: 0 0 10px;
-  color: var(--gold);
-}
-.details {
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-.status {
-  display: inline-block;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: bold;
-  background: #55415f;
-}
-.status.PENDENTE { color: #ffd36b; }
-.status.APROVADO, .status.CONCLUIDO { color: var(--green); }
-.status.CANCELADO { color: var(--red); }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-.actions button { flex: 1; min-width: 100px; }
-.empty, .error {
-  padding: 20px;
-  text-align: center;
-  color: var(--muted);
-}
-.error { color: var(--red); }
-@media(max-width:600px) {
-  .stats { grid-template-columns: 1fr; }
-  .panel { padding: 15px; }
-}
-</style>
-</head>
-
-<body>
-<header>
-  <h1>YuNextPT</h1>
-  <p>Painel de Administração</p>
-</header>
-
-<main>
-
-<section class="panel" id="loginPanel">
-  <h2>🔐 Acesso administrativo</h2>
-  <label for="token">Token de administrador</label>
-  <input id="token" type="password" placeholder="Introduz o ADMIN_TOKEN">
-  <button class="primary" id="loginBtn">Entrar no painel</button>
-  <p class="message" id="loginMessage"></p>
-</section>
-
-<section id="dashboard" class="hidden">
-
-  <div class="panel">
-    <div class="topbar">
-      <div>
-        <h2>Encomendas VIP</h2>
-        <p class="message">Gestão das encomendas do YuNextPT.</p>
-      </div>
-      <button class="secondary" id="refreshBtn">↻ Atualizar</button>
-      <button class="danger" id="logoutBtn">Sair</button>
-    </div>
-
-    <div class="stats">
-      <div class="stat">
-        <strong id="totalCount">0</strong>
-        <span>Total apresentado</span>
-      </div>
-      <div class="stat">
-        <strong id="pendingCount">0</strong>
-        <span>Pendentes</span>
-      </div>
-      <div class="stat">
-        <strong id="paidCount">0</strong>
-        <span>Concluídos</span>
-      </div>
-    </div>
-
-    <label for="search">Pesquisar encomendas</label>
-    <input id="search" type="search" placeholder="Nickname ou código...">
-
-    <label for="filter">Filtrar por estado</label>
-    <select id="filter">
-      <option value="TODOS">Todos os estados</option>
-      <option value="PENDENTE">Pendente</option>
-      <option value="EM_ANALISE">Em análise</option>
-      <option value="APROVADO">Aprovado</option>
-      <option value="CONCLUIDO">Concluído</option>
-      <option value="CANCELADO">Cancelado</option>
-    </select>
-
-    <p class="message" id="lastUpdate"></p>
-  </div>
-
-  <div class="panel">
-    <div id="orders" class="orders">
-      <p class="empty">A carregar encomendas...</p>
-    </div>
-  </div>
-
-</section>
-</main>
-
-<script>
-const API = "https://yunextptapi2.joaopcm1999.workers.dev";
-
-let adminToken = "";
-let allOrders = [];
-
-const $ = id => document.getElementById(id);
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
-
-function formatDate(value) {
-  if (!value) return "Não disponível";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? "Não disponível"
-    : date.toLocaleString("pt-PT");
-}
-
-async function api(path, options = {}) {
-  const response = await fetch(API + path, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": "Bearer " + adminToken,
-      ...options.headers
+    if (!response.ok || !data.sucesso) {
+      alert(data.erro || "Não foi possível atualizar.");
+      return;
     }
-  });
 
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(data.erro || "Erro de comunicação com o servidor.");
-  }
-
-  return data;
-}
-
-async function login() {
-  const token = $("token").value.trim();
-
-  if (!token) {
-    $("loginMessage").textContent = "Introduz o token.";
-    return;
-  }
-
-  adminToken = token;
-  $("loginMessage").textContent = "A verificar acesso...";
-
-  try {
+    alert("Estado atualizado com sucesso!");
     await loadOrders();
 
-    $("loginPanel").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
-    $("token").value = "";
-    $("loginMessage").textContent = "";
-
-  } catch (error) {
-    adminToken = "";
-    $("loginMessage").textContent = error.message;
+  } catch {
+    alert("Erro de ligação à API.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "GUARDAR ESTADO";
   }
 }
 
 function logout() {
   adminToken = "";
   allOrders = [];
-  $("dashboard").classList.add("hidden");
-  $("loginPanel").classList.remove("hidden");
-  $("orders").innerHTML = "";
-  $("loginMessage").textContent = "Sessão terminada.";
+
+  document.getElementById("token").value = "";
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("loginMessage").textContent = "";
 }
-
-async function loadOrders() {
-  $("orders").innerHTML = '<p class="empty">A carregar encomendas...</p>';
-
-  const data = await api("/admin/orders");
-
-  if (!data.sucesso || !Array.isArray(data.pedidos)) {
-    throw new Error("Resposta inválida da API.");
-  }
-
-  allOrders = data.pedidos;
-
-  $("lastUpdate").textContent =
-    "Última atualização: " + new Date().toLocaleString("pt-PT");
-
-  renderOrders();
-}
-
-function renderOrders() {
-  const search = $("search").value.trim().toLowerCase();
-  const filter = $("filter").value;
-
-  const filtered = allOrders.filter(order => {
-    const matchesSearch =
-      String(order.player_name).toLowerCase().includes(search) ||
-      String(order.order_code).toLowerCase().includes(search);
-
-    const matchesStatus =
-      filter === "TODOS" || order.status === filter;
-
-    return matchesSearch && matchesStatus;
-  });
-
-  $("totalCount").textContent = allOrders.length;
-  $("pendingCount").textContent =
-    allOrders.filter(o => o.status === "PENDENTE").length;
-  $("paidCount").textContent =
-    allOrders.filter(o => o.status === "CONCLUIDO").length;
-
-  if (!filtered.length) {
-    $("orders").innerHTML =
-      '<p class="empty">Não foram encontradas encomendas.</p>';
-    return;
-  }
-
-  $("orders").innerHTML = filtered.map(order => {
-    const code = escapeHTML(order.order_code);
-    const nick = escapeHTML(order.player_name);
-    const product = escapeHTML(order.product);
-    const status = escapeHTML(order.status);
-
-    return `
-      <article class="order">
-        <div class="order-head">
-          <h3>${nick}</h3>
-          <span class="status ${status}">${status}</span>
-        </div>
-
-        <div class="details">
-          <div><b>Código:</b> ${code}</div>
-          <div><b>Produto:</b> ${product}</div>
-          <div><b>Preço:</b> ${Number(order.price).toFixed(2)} €</div>
-          <div><b>Criado:</b> ${formatDate(order.created_at)}</div>
-          <div><b>Atualizado:</b> ${formatDate(order.updated_at)}</div>
-        </div>
-
-        <div class="actions">
-          <button class="success"
-            data-code="${code}" data-status="APROVADO">
-            Aprovar
-          </button>
-
-          <button class="secondary"
-            data-code="${code}" data-status="EM_ANALISE">
-            Em análise
-          </button>
-
-          <button class="danger"
-            data-code="${code}" data-status="CANCELADO">
-            Rejeitar
-          </button>
-
-          <button class="secondary"
-            data-code="${code}" data-status="CONCLUIDO">
-            Concluir
-          </button>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
-async function updateOrder(code, status) {
-  const labels = {
-    APROVADO: "aprovar",
-    EM_ANALISE: "colocar em análise",
-    CANCELADO: "rejeitar",
-    CONCLUIDO: "marcar como concluído"
-  };
-
-  if (!confirm(`Queres ${labels[status]} a encomenda ${code}?`)) {
-    return;
-  }
-
-  try {
-    await api("/admin/order", {
-      method: "PATCH",
-      body: JSON.stringify({
-        codigo: code,
-        estado: status
-      })
-    });
-
-    await loadOrders();
-    alert("Estado atualizado com sucesso.");
-
-  } catch (error) {
-    alert(error.message);
-  }
-}
-
-$("loginBtn").addEventListener("click", login);
-$("token").addEventListener("keydown", event => {
-  if (event.key === "Enter") login();
-});
-
-$("refreshBtn").addEventListener("click", async () => {
-  try {
-    await loadOrders();
-  } catch (error) {
-    alert(error.message);
-  }
-});
-
-$("logoutBtn").addEventListener("click", logout);
-$("search").addEventListener("input", renderOrders);
-$("filter").addEventListener("change", renderOrders);
-
-$("orders").addEventListener("click", event => {
-  const button = event.target.closest("button[data-code]");
-  if (!button) return;
-
-  updateOrder(
-    button.dataset.code,
-    button.dataset.status
-  );
-});
 </script>
+
 </body>
 </html>
