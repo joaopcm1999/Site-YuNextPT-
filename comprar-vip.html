@@ -107,7 +107,7 @@ button:disabled {opacity:.5;cursor:not-allowed}
   line-height:1.5;
   overflow-wrap:anywhere;
 }
-.hidden {display:none}
+.hidden {display:none!important}
 .back {
   display:block;
   text-align:center;
@@ -126,6 +126,7 @@ button:disabled {opacity:.5;cursor:not-allowed}
 
 <body>
 <main class="container">
+
   <div class="logo">YuNextPT</div>
   <p class="subtitle">Loja oficial do servidor Survival</p>
 
@@ -138,6 +139,7 @@ button:disabled {opacity:.5;cursor:not-allowed}
   <h2>Comprar VIP</h2>
 
   <label for="nickname">Nickname Minecraft</label>
+
   <input
     type="text"
     id="nickname"
@@ -159,7 +161,8 @@ button:disabled {opacity:.5;cursor:not-allowed}
     class="cf-turnstile"
     data-sitekey="0x4AAAAAAHJLii76KBzg8WkO"
     data-callback="turnstileSuccess"
-    data-expired-callback="turnstileExpired">
+    data-expired-callback="turnstileExpired"
+    data-error-callback="turnstileError">
   </div>
 
   <button id="continue" onclick="preparePayment()">
@@ -168,18 +171,21 @@ button:disabled {opacity:.5;cursor:not-allowed}
 
   <div id="paypal-area" class="hidden">
     <p style="text-align:center;margin:15px 0">
-      Finaliza o pagamento através do PayPal:
+      Finaliza o pagamento através do PayPal Sandbox:
     </p>
     <div id="paypal-buttons"></div>
   </div>
 
-  <div id="status">Introduz o nickname para começar.</div>
+  <div id="status">
+    Introduz o nickname para começar.
+  </div>
 
   <a class="back" href="index.html">← Voltar ao YuNextPT</a>
 
   <p class="small">
     YuNextPT Survival · Ambiente de testes PayPal Sandbox
   </p>
+
 </main>
 
 <script>
@@ -189,6 +195,9 @@ let turnstileToken = "";
 let playerNick = "";
 let paypalReady = false;
 let creatingOrder = false;
+let paymentInProgress = false;
+
+let vipOrderCode = "";
 
 const statusBox = document.getElementById("status");
 const continueButton = document.getElementById("continue");
@@ -205,6 +214,59 @@ function turnstileSuccess(token) {
 function turnstileExpired() {
   turnstileToken = "";
   showStatus("A verificação expirou. Completa novamente o Turnstile.");
+}
+
+function turnstileError() {
+  turnstileToken = "";
+  showStatus("Erro no Turnstile. Atualiza a verificação de segurança.");
+}
+
+function resetTurnstile() {
+  turnstileToken = "";
+
+  if (window.turnstile) {
+    try {
+      window.turnstile.reset();
+    } catch (error) {
+      console.error("Erro ao renovar Turnstile:", error);
+    }
+  }
+}
+
+async function apiRequest(path, options = {}) {
+  let response;
+
+  try {
+    response = await fetch(API + path, options);
+  } catch (error) {
+    console.error("Erro de comunicação com a API:", error);
+    throw new Error(
+      "Não foi possível contactar a API YuNextPT. Verifica a ligação à Internet."
+    );
+  }
+
+  const text = await response.text();
+
+  let data;
+
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    console.error("Resposta inválida da API:", text);
+    throw new Error("A API devolveu uma resposta inválida.");
+  }
+
+  if (!response.ok) {
+    console.error("Erro API:", response.status, data);
+
+    throw new Error(
+      data.erro ||
+      data.mensagem ||
+      "Erro na API. Código HTTP: " + response.status
+    );
+  }
+
+  return data;
 }
 
 async function preparePayment() {
@@ -228,19 +290,23 @@ async function preparePayment() {
     return;
   }
 
+  if (typeof paypal === "undefined") {
+    showStatus("O PayPal não carregou. Atualiza a página e tenta novamente.");
+    return;
+  }
+
   creatingOrder = true;
   continueButton.disabled = true;
+
   showStatus("A verificar o jogador no servidor...");
 
   try {
-    const playerResponse = await fetch(
-      API + "/player?nick=" + encodeURIComponent(nick),
-      {method:"GET"}
+    const playerData = await apiRequest(
+      "/player?nick=" + encodeURIComponent(nick),
+      { method: "GET" }
     );
 
-    const playerData = await playerResponse.json();
-
-    if (!playerResponse.ok || !playerData.encontrado) {
+    if (!playerData.encontrado) {
       throw new Error("Jogador não encontrado no servidor.");
     }
 
@@ -250,13 +316,16 @@ async function preparePayment() {
     continueButton.classList.add("hidden");
 
     if (!paypalReady) {
-      paypalReady = true;
       renderPayPalButtons();
+      paypalReady = true;
     }
 
-    showStatus("Jogador validado! Podes continuar para o PayPal Sandbox.");
+    showStatus(
+      "Jogador validado! Escolhe PayPal para continuar."
+    );
 
   } catch (error) {
+    console.error("Erro ao preparar pagamento:", error);
     showStatus(error.message || "Não foi possível validar o jogador.");
     continueButton.disabled = false;
   } finally {
@@ -265,66 +334,139 @@ async function preparePayment() {
 }
 
 function renderPayPalButtons() {
+  const container = document.getElementById("paypal-buttons");
+  container.innerHTML = "";
+
   paypal.Buttons({
-    createOrder: async function() {
-      showStatus("A criar encomenda no PayPal Sandbox...");
 
-      const response = await fetch(API + "/paypal/create-order", {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({
-          nick:playerNick,
-          turnstileToken:turnstileToken
-        })
-      });
-
-      const data = await response.json();
-
-      if (!response.ok || !data.sucesso || !data.paypalOrderId) {
-        throw new Error(data.erro || "Não foi possível criar a encomenda.");
+    onClick: function(data, actions) {
+      if (!playerNick) {
+        showStatus("Valida primeiro o teu nickname.");
+        return actions.reject();
       }
 
-      window.vipOrderCode = data.codigo;
-      return data.paypalOrderId;
+      if (!turnstileToken) {
+        showStatus("A verificação de segurança expirou. Renova o Turnstile.");
+        return actions.reject();
+      }
+
+      return actions.resolve();
+    },
+
+    createOrder: async function() {
+      if (paymentInProgress) {
+        throw new Error("Já existe uma tentativa de pagamento em curso.");
+      }
+
+      paymentInProgress = true;
+
+      const tokenToUse = turnstileToken;
+
+      showStatus("A criar encomenda no PayPal Sandbox...");
+
+      try {
+        const data = await apiRequest("/paypal/create-order", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            nick: playerNick,
+            turnstileToken: tokenToUse
+          })
+        });
+
+        if (!data.sucesso || !data.paypalOrderId) {
+          throw new Error("O PayPal não devolveu um ID de encomenda.");
+        }
+
+        vipOrderCode = data.codigo || "";
+
+        showStatus(
+          "Encomenda criada! A abrir o checkout PayPal..."
+        );
+
+        return data.paypalOrderId;
+
+      } catch (error) {
+        console.error("Erro createOrder:", error);
+        showStatus("Erro ao criar encomenda: " + error.message);
+        paymentInProgress = false;
+        throw error;
+
+      } finally {
+        resetTurnstile();
+      }
     },
 
     onApprove: async function(data) {
-      showStatus("A capturar o pagamento no Sandbox...");
+      showStatus("A confirmar o pagamento no Sandbox...");
 
-      const response = await fetch(API + "/paypal/capture-order", {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({
-          paypalOrderId:data.orderID
-        })
-      });
+      try {
+        const result = await apiRequest("/paypal/capture-order", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            paypalOrderId: data.orderID
+          })
+        });
 
-      const result = await response.json();
+        if (!result.sucesso) {
+          throw new Error("O PayPal não confirmou o pagamento.");
+        }
 
-      if (!response.ok || !result.sucesso) {
-        throw new Error(result.erro || "Não foi possível confirmar a captura.");
+        showStatus(
+          "Pagamento de teste confirmado! Código da encomenda: " +
+          (result.codigo || vipOrderCode) +
+          ". Confirma agora o estado da entrega no servidor."
+        );
+
+        paypalArea.classList.add("hidden");
+
+      } catch (error) {
+        console.error("Erro ao confirmar pagamento:", error);
+        showStatus("Erro na confirmação: " + error.message);
+      } finally {
+        paymentInProgress = false;
       }
-
-      showStatus(
-        "Pagamento capturado no Sandbox! Código da encomenda: " +
-        (window.vipOrderCode || "consultar encomenda") +
-        ". A entrega do VIP será confirmada pelo servidor."
-      );
-
-      paypalArea.classList.add("hidden");
     },
 
     onCancel: function() {
-      showStatus("Pagamento cancelado. A encomenda não foi confirmada.");
+      paymentInProgress = false;
+      showStatus(
+        "Pagamento cancelado. Podes tentar novamente após renovar o Turnstile."
+      );
+      resetTurnstile();
     },
 
     onError: function(error) {
-      console.error(error);
-      showStatus("Ocorreu um erro no PayPal. Verifica os registos do Worker.");
+      paymentInProgress = false;
+
+      console.error("ERRO COMPLETO PAYPAL:", error);
+
+      const message = error && error.message
+        ? error.message
+        : String(error);
+
+      showStatus(
+        "Erro PayPal: " + message +
+        ". Consulta a consola do navegador para mais detalhes."
+      );
+
+      resetTurnstile();
     }
 
-  }).render("#paypal-buttons");
+  }).render("#paypal-buttons").catch(function(error) {
+    console.error("Erro ao carregar botões PayPal:", error);
+    showStatus(
+      "Não foi possível carregar os botões PayPal. " +
+      (error.message || "")
+    );
+  });
 }
 </script>
+
 </body>
 </html>
