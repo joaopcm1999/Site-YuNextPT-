@@ -13,127 +13,372 @@
 <style>
 :root {
   --purple:#a000ff;
+  --purple-light:#d58aff;
   --dark:#10051e;
   --gold:#ffd12e;
   --white:#fff;
+  --muted:#c8b7d8;
 }
-* {box-sizing:border-box;margin:0;padding:0}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
 body {
   min-height:100vh;
-  background:radial-gradient(circle at top,#351052,#10051e 65%);
+  background:
+    radial-gradient(ellipse at 15% 10%,#541080 0%,transparent 40%),
+    radial-gradient(ellipse at 90% 80%,#35085b 0%,transparent 40%),
+    #10051e;
   color:var(--white);
   font-family:Arial,sans-serif;
   padding:25px 15px;
+  overflow-x:hidden;
 }
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle,#bd55ff22 1px,transparent 1.5px);
+  background-size:35px 35px;
+  opacity:.35;
+  animation:particles 20s linear infinite;
+}
+
+@keyframes particles {
+  from {background-position:0 0}
+  to {background-position:140px 140px}
+}
+
 .container {
+  position:relative;
   width:100%;
-  max-width:480px;
+  max-width:490px;
   margin:35px auto;
-  background:#1b0b2b;
-  border:1px solid #60258a;
-  border-radius:20px;
-  padding:25px;
-  box-shadow:0 15px 50px #0008;
+  padding:2px;
+  border-radius:22px;
+  overflow:hidden;
+  isolation:isolate;
 }
+
+.container::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-150%;
+  background:conic-gradient(
+    from 0deg,
+    #7000ff,
+    #e000ff,
+    #6500ff,
+    #b000ff,
+    #7000ff
+  );
+  animation:rgb 5s linear infinite;
+}
+
+@keyframes rgb {
+  to {transform:rotate(360deg)}
+}
+
+.card {
+  position:relative;
+  background:linear-gradient(145deg,#241035,#160923 70%);
+  border:1px solid #ffffff12;
+  border-radius:20px;
+  padding:27px;
+  box-shadow:0 15px 55px #0009;
+}
+
 .logo {
   text-align:center;
   color:var(--gold);
-  font-size:27px;
-  font-weight:bold;
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:2px;
   margin-bottom:8px;
+  text-shadow:
+    0 0 8px #ffd12e,
+    0 0 22px #a000ff;
+  animation:logoGlow 3s ease-in-out infinite alternate;
 }
+
+@keyframes logoGlow {
+  from {text-shadow:0 0 8px #ffd12e,0 0 15px #8b00ff}
+  to {text-shadow:0 0 15px #ffd12e,0 0 35px #bd42ff}
+}
+
 .subtitle {
   text-align:center;
-  color:#c8b7d8;
+  color:var(--muted);
+  font-size:14px;
   margin-bottom:25px;
 }
-h2 {margin-bottom:15px}
-.price {
-  background:#29113e;
-  border:1px solid #8a35bd;
-  padding:20px;
-  border-radius:14px;
-  text-align:center;
-  margin-bottom:22px;
+
+.badge {
+  display:block;
+  width:max-content;
+  margin:0 auto 20px;
+  padding:7px 14px;
+  border:1px solid #a000ff88;
+  border-radius:30px;
+  color:#e4b8ff;
+  background:#a000ff19;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  box-shadow:0 0 15px #a000ff22;
 }
+
+.price {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#35134f,#21102f);
+  border:1px solid #9c45d0;
+  padding:23px 18px;
+  border-radius:16px;
+  text-align:center;
+  margin-bottom:25px;
+  box-shadow:0 0 25px #a000ff20;
+}
+
+.price::after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:-100%;
+  width:100%;
+  height:3px;
+  background:linear-gradient(90deg,transparent,#a000ff,#ffd12e,#a000ff,transparent);
+  animation:priceLight 4s linear infinite;
+}
+
+@keyframes priceLight {
+  to {left:100%}
+}
+
+.price .rank {
+  color:#e8d8f5;
+  font-size:15px;
+}
+
 .price strong {
   display:block;
   color:var(--gold);
-  font-size:36px;
-  margin-top:7px;
+  font-size:40px;
+  margin:9px 0;
+  text-shadow:0 0 15px #ffd12e55;
 }
-label {display:block;margin:15px 0 8px}
+
+.price small {
+  color:#bba5cb;
+  font-size:12px;
+}
+
+.duration {
+  display:inline-block;
+  margin-top:12px;
+  padding:6px 12px;
+  border-radius:20px;
+  background:#a000ff25;
+  border:1px solid #a000ff77;
+  color:#e3b7ff;
+  font-size:12px;
+  font-weight:bold;
+}
+
+h2 {
+  font-size:21px;
+  margin-bottom:17px;
+}
+
+label {
+  display:block;
+  margin:15px 0 8px;
+  font-size:14px;
+  font-weight:bold;
+}
+
 input[type=text] {
   width:100%;
-  padding:14px;
-  border-radius:9px;
+  padding:15px;
+  border-radius:10px;
   border:1px solid #75429a;
   background:#10051e;
   color:white;
   font-size:16px;
   outline:none;
+  transition:.25s;
 }
-input:focus {border-color:var(--purple)}
+
+input[type=text]:focus {
+  border-color:#c45aff;
+  box-shadow:0 0 15px #a000ff55;
+}
+
 .terms {
   display:flex;
   align-items:flex-start;
   gap:10px;
   font-size:13px;
   line-height:1.5;
-  margin:18px 0;
+  margin:19px 0;
   color:#d5c7e1;
 }
-.terms input {margin-top:3px}
+
+.terms input {
+  margin-top:3px;
+  accent-color:#a000ff;
+}
+
+.terms label {
+  margin:0;
+  font-weight:normal;
+}
+
+.turnstile-wrap {
+  display:flex;
+  justify-content:center;
+  margin:20px 0;
+  overflow:hidden;
+}
+
 button {
   width:100%;
   border:0;
-  padding:14px;
-  border-radius:10px;
-  background:var(--gold);
+  padding:15px;
+  border-radius:11px;
+  background:linear-gradient(100deg,#ffd12e,#ffb800);
   color:#211300;
   font-weight:bold;
   font-size:16px;
   cursor:pointer;
+  transition:.25s;
+  box-shadow:0 5px 20px #ffd12e22;
 }
-button:disabled {opacity:.5;cursor:not-allowed}
-#paypal-area {margin-top:20px}
-#status {
-  margin-top:18px;
-  padding:12px;
-  border-radius:9px;
-  background:#10051e;
-  color:#ddd;
-  font-size:14px;
+
+button:hover:not(:disabled) {
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px #ffd12e55;
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+#paypal-area {
+  margin-top:22px;
+  padding:17px;
+  border:1px solid #75429a;
+  border-radius:13px;
+  background:#10051e88;
+}
+
+.paypal-title {
+  text-align:center;
+  color:#e3c9f5;
+  font-size:13px;
+  margin-bottom:15px;
   line-height:1.5;
-  overflow-wrap:anywhere;
 }
-.hidden {display:none!important}
+
+#status {
+  margin-top:19px;
+  padding:14px;
+  border-radius:10px;
+  background:#10051e;
+  border:1px solid #5b3275;
+  color:#ddd;
+  font-size:13px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+  transition:.3s;
+}
+
+#status.success {
+  border-color:#35d68a;
+  color:#8fffc1;
+  background:#0b241a;
+}
+
+#status.error {
+  border-color:#ff536b;
+  color:#ff9eaa;
+  background:#2a1019;
+}
+
+#status.loading {
+  border-color:#b45aff;
+  color:#dfbaff;
+  background:#21102f;
+}
+
+.hidden {
+  display:none!important;
+}
+
 .back {
   display:block;
   text-align:center;
   color:#d9b8ff;
-  margin-top:20px;
+  margin-top:22px;
   text-decoration:none;
+  font-size:14px;
+  transition:.2s;
 }
-.small {
-  font-size:12px;
-  color:#a997b8;
-  text-align:center;
+
+.back:hover {
+  color:var(--gold);
+}
+
+.info {
   margin-top:20px;
+  padding:13px;
+  border-radius:10px;
+  background:#a000ff12;
+  border:1px solid #a000ff33;
+  color:#cdb6dd;
+  font-size:12px;
+  line-height:1.6;
+  text-align:center;
+}
+
+.small {
+  font-size:11px;
+  color:#8f7da0;
+  text-align:center;
+  margin-top:18px;
+}
+
+@media(max-width:420px) {
+  .card {padding:21px}
+  .logo {font-size:26px}
+  .price strong {font-size:35px}
 }
 </style>
 </head>
 
 <body>
 <main class="container">
+<div class="card">
 
   <div class="logo">YuNextPT</div>
   <p class="subtitle">Loja oficial do servidor Survival</p>
 
+  <span class="badge">✦ LOJA OFICIAL · VIP ✦</span>
+
   <div class="price">
-    <span>👑 Rank VIP</span>
+    <span class="rank">👑 Rank VIP</span>
     <strong>6,00 €</strong>
     <small>Pagamento de teste PayPal Sandbox</small>
+    <br>
+    <span class="duration">VIP válido por 30 dias</span>
   </div>
 
   <h2>Comprar VIP</h2>
@@ -145,24 +390,26 @@ button:disabled {opacity:.5;cursor:not-allowed}
     id="nickname"
     maxlength="16"
     minlength="3"
-    placeholder="O teu nickname"
+    placeholder="Introduz o teu nickname"
     autocomplete="off"
   >
 
   <div class="terms">
     <input type="checkbox" id="accept">
-    <label for="accept" style="margin:0">
+    <label for="accept">
       Confirmo que o nickname está correto e aceito as condições
       da compra do rank VIP.
     </label>
   </div>
 
-  <div
-    class="cf-turnstile"
-    data-sitekey="0x4AAAAAAHJLii76KBzg8WkO"
-    data-callback="turnstileSuccess"
-    data-expired-callback="turnstileExpired"
-    data-error-callback="turnstileError">
+  <div class="turnstile-wrap">
+    <div
+      class="cf-turnstile"
+      data-sitekey="0x4AAAAAAHJLii76KBzg8WkO"
+      data-callback="turnstileSuccess"
+      data-expired-callback="turnstileExpired"
+      data-error-callback="turnstileError">
+    </div>
   </div>
 
   <button id="continue" onclick="preparePayment()">
@@ -170,14 +417,22 @@ button:disabled {opacity:.5;cursor:not-allowed}
   </button>
 
   <div id="paypal-area" class="hidden">
-    <p style="text-align:center;margin:15px 0">
+    <p class="paypal-title">
+      <strong>Quase a terminar!</strong><br>
       Finaliza o pagamento através do PayPal Sandbox:
     </p>
     <div id="paypal-buttons"></div>
   </div>
 
   <div id="status">
-    Introduz o nickname para começar.
+    <strong>Bem-vindo à loja YuNextPT!</strong><br>
+    Introduz o teu nickname Minecraft para começar.
+  </div>
+
+  <div class="info">
+    ✦ O VIP tem uma duração de 30 dias.<br>
+    ✦ Confirma o nickname antes de continuar.<br>
+    ✦ Este é um ambiente de testes PayPal Sandbox.
   </div>
 
   <a class="back" href="index.html">← Voltar ao YuNextPT</a>
@@ -186,6 +441,7 @@ button:disabled {opacity:.5;cursor:not-allowed}
     YuNextPT Survival · Ambiente de testes PayPal Sandbox
   </p>
 
+</div>
 </main>
 
 <script>
@@ -196,14 +452,15 @@ let playerNick = "";
 let paypalReady = false;
 let creatingOrder = false;
 let paymentInProgress = false;
-
 let vipOrderCode = "";
 
 const statusBox = document.getElementById("status");
 const continueButton = document.getElementById("continue");
 const paypalArea = document.getElementById("paypal-area");
 
-function showStatus(message) {
+function showStatus(message, type = "") {
+  statusBox.className = type;
+  statusBox.innerHTML = "";
   statusBox.textContent = message;
 }
 
@@ -213,12 +470,18 @@ function turnstileSuccess(token) {
 
 function turnstileExpired() {
   turnstileToken = "";
-  showStatus("A verificação expirou. Completa novamente o Turnstile.");
+  showStatus(
+    "A verificação expirou. Completa novamente o Turnstile.",
+    "error"
+  );
 }
 
 function turnstileError() {
   turnstileToken = "";
-  showStatus("Erro no Turnstile. Atualiza a verificação de segurança.");
+  showStatus(
+    "Erro no Turnstile. Atualiza a verificação de segurança.",
+    "error"
+  );
 }
 
 function resetTurnstile() {
@@ -246,7 +509,6 @@ async function apiRequest(path, options = {}) {
   }
 
   const text = await response.text();
-
   let data;
 
   try {
@@ -276,29 +538,41 @@ async function preparePayment() {
   const accepted = document.getElementById("accept").checked;
 
   if (!/^[A-Za-z0-9_]{3,16}$/.test(nick)) {
-    showStatus("Nickname inválido. Usa 3 a 16 letras, números ou _.");
+    showStatus(
+      "Nickname inválido. Usa 3 a 16 letras, números ou _.",
+      "error"
+    );
     return;
   }
 
   if (!accepted) {
-    showStatus("Tens de aceitar as condições antes de continuar.");
+    showStatus(
+      "Tens de aceitar as condições antes de continuar.",
+      "error"
+    );
     return;
   }
 
   if (!turnstileToken) {
-    showStatus("Completa primeiro a verificação de segurança.");
+    showStatus(
+      "Completa primeiro a verificação de segurança.",
+      "error"
+    );
     return;
   }
 
   if (typeof paypal === "undefined") {
-    showStatus("O PayPal não carregou. Atualiza a página e tenta novamente.");
+    showStatus(
+      "O PayPal não carregou. Atualiza a página e tenta novamente.",
+      "error"
+    );
     return;
   }
 
   creatingOrder = true;
   continueButton.disabled = true;
 
-  showStatus("A verificar o jogador no servidor...");
+  showStatus("A verificar o jogador no servidor...", "loading");
 
   try {
     const playerData = await apiRequest(
@@ -321,12 +595,16 @@ async function preparePayment() {
     }
 
     showStatus(
-      "Jogador validado! Escolhe PayPal para continuar."
+      "✓ Jogador validado! Escolhe PayPal para continuar.",
+      "success"
     );
 
   } catch (error) {
     console.error("Erro ao preparar pagamento:", error);
-    showStatus(error.message || "Não foi possível validar o jogador.");
+    showStatus(
+      error.message || "Não foi possível validar o jogador.",
+      "error"
+    );
     continueButton.disabled = false;
   } finally {
     creatingOrder = false;
@@ -341,12 +619,15 @@ function renderPayPalButtons() {
 
     onClick: function(data, actions) {
       if (!playerNick) {
-        showStatus("Valida primeiro o teu nickname.");
+        showStatus("Valida primeiro o teu nickname.", "error");
         return actions.reject();
       }
 
       if (!turnstileToken) {
-        showStatus("A verificação de segurança expirou. Renova o Turnstile.");
+        showStatus(
+          "A verificação de segurança expirou. Renova o Turnstile.",
+          "error"
+        );
         return actions.reject();
       }
 
@@ -362,7 +643,10 @@ function renderPayPalButtons() {
 
       const tokenToUse = turnstileToken;
 
-      showStatus("A criar encomenda no PayPal Sandbox...");
+      showStatus(
+        "A criar encomenda no PayPal Sandbox...",
+        "loading"
+      );
 
       try {
         const data = await apiRequest("/paypal/create-order", {
@@ -383,14 +667,18 @@ function renderPayPalButtons() {
         vipOrderCode = data.codigo || "";
 
         showStatus(
-          "Encomenda criada! A abrir o checkout PayPal..."
+          "Encomenda criada! A abrir o checkout PayPal...",
+          "loading"
         );
 
         return data.paypalOrderId;
 
       } catch (error) {
         console.error("Erro createOrder:", error);
-        showStatus("Erro ao criar encomenda: " + error.message);
+        showStatus(
+          "Erro ao criar encomenda: " + error.message,
+          "error"
+        );
         paymentInProgress = false;
         throw error;
 
@@ -400,7 +688,10 @@ function renderPayPalButtons() {
     },
 
     onApprove: async function(data) {
-      showStatus("A confirmar o pagamento no Sandbox...");
+      showStatus(
+        "A confirmar o pagamento de teste no Sandbox...",
+        "loading"
+      );
 
       try {
         const result = await apiRequest("/paypal/capture-order", {
@@ -418,16 +709,20 @@ function renderPayPalButtons() {
         }
 
         showStatus(
-          "Pagamento de teste confirmado! Código da encomenda: " +
+          "✓ Pagamento de teste confirmado! Código da encomenda: " +
           (result.codigo || vipOrderCode) +
-          ". Confirma agora o estado da entrega no servidor."
+          ". Confirma agora o estado da entrega VIP no servidor.",
+          "success"
         );
 
         paypalArea.classList.add("hidden");
 
       } catch (error) {
         console.error("Erro ao confirmar pagamento:", error);
-        showStatus("Erro na confirmação: " + error.message);
+        showStatus(
+          "Erro na confirmação: " + error.message,
+          "error"
+        );
       } finally {
         paymentInProgress = false;
       }
@@ -436,7 +731,8 @@ function renderPayPalButtons() {
     onCancel: function() {
       paymentInProgress = false;
       showStatus(
-        "Pagamento cancelado. Podes tentar novamente após renovar o Turnstile."
+        "Pagamento cancelado. Podes tentar novamente após renovar o Turnstile.",
+        "error"
       );
       resetTurnstile();
     },
@@ -452,7 +748,8 @@ function renderPayPalButtons() {
 
       showStatus(
         "Erro PayPal: " + message +
-        ". Consulta a consola do navegador para mais detalhes."
+        ". Tenta novamente ou consulta a consola do navegador.",
+        "error"
       );
 
       resetTurnstile();
@@ -460,9 +757,11 @@ function renderPayPalButtons() {
 
   }).render("#paypal-buttons").catch(function(error) {
     console.error("Erro ao carregar botões PayPal:", error);
+
     showStatus(
       "Não foi possível carregar os botões PayPal. " +
-      (error.message || "")
+      (error.message || ""),
+      "error"
     );
   });
 }
