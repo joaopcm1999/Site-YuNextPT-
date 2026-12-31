@@ -9,15 +9,30 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
-  background:#10051e;
+  background:radial-gradient(circle at top,#351052,#10051e 65%);
   color:#fff;
   font-family:Arial,sans-serif;
   padding:20px;
+  min-height:100vh;
 }
-.container{max-width:1000px;margin:25px auto}
-h1{color:#ffd12e;margin-bottom:8px}
-.subtitle{color:#bdaaca;margin-bottom:25px}
+
+.container{
+  max-width:1000px;
+  margin:25px auto;
+}
+
+h1{
+  color:#ffd12e;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  color:#bdaaca;
+  margin-bottom:25px;
+}
+
 .panel{
   background:#1b0b2b;
   border:1px solid #60258a;
@@ -25,9 +40,10 @@ h1{color:#ffd12e;margin-bottom:8px}
   padding:20px;
   margin-bottom:20px;
 }
+
 input{
   width:100%;
-  padding:13px;
+  padding:14px;
   border:1px solid #75429a;
   border-radius:8px;
   background:#10051e;
@@ -35,6 +51,7 @@ input{
   margin:12px 0;
   font-size:15px;
 }
+
 button{
   padding:12px 18px;
   border:0;
@@ -44,10 +61,29 @@ button{
   font-weight:bold;
   cursor:pointer;
 }
-button:disabled{opacity:.5}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-#status{margin-top:15px;color:#d8c6e8;line-height:1.5}
-.hidden{display:none!important}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+#status{
+  margin-top:15px;
+  color:#d8c6e8;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
+.hidden{
+  display:none!important;
+}
+
 .order{
   background:#241037;
   border:1px solid #583078;
@@ -55,32 +91,62 @@ button:disabled{opacity:.5}
   padding:16px;
   margin-top:12px;
 }
-.order h3{color:#ffd12e;margin-bottom:12px}
-.order p{margin:8px 0;overflow-wrap:anywhere}
-.tag{
-  display:inline-block;
-  background:#43235d;
-  padding:5px 9px;
-  border-radius:6px;
-  font-size:12px;
-  margin:3px 3px 3px 0;
+
+.order h3{
+  color:#ffd12e;
+  margin-bottom:12px;
 }
-.empty{color:#c8b7d8;padding:20px 0}
-.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.small{color:#9e8bad;font-size:12px;margin-top:20px}
+
+.order p{
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+
+.empty{
+  color:#c8b7d8;
+  padding:20px 0;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.small{
+  color:#9e8bad;
+  font-size:12px;
+  margin-top:20px;
+  text-align:center;
+}
+
+.error{
+  color:#ff8585!important;
+}
+
+.success{
+  color:#80e6a1!important;
+}
 </style>
 </head>
 
 <body>
+
 <main class="container">
 
   <h1>YuNextPT</h1>
   <p class="subtitle">Painel de administração — Encomendas VIP</p>
 
+  <!-- LOGIN -->
+
   <section class="panel" id="login">
+
     <h2>Autenticação de administrador</h2>
+
     <p style="color:#c8b7d8;margin-top:8px">
-      Introduz o teu ADMIN_TOKEN para consultar as encomendas.
+      Introduz o ADMIN_TOKEN para consultar as encomendas.
     </p>
 
     <input
@@ -94,28 +160,45 @@ button:disabled{opacity:.5}
       Entrar no painel
     </button>
 
-    <div id="status"></div>
+    <div id="loginStatus"></div>
+
   </section>
 
+  <!-- PAINEL -->
+
   <section class="panel hidden" id="dashboard">
+
     <div class="top">
+
       <div>
-        <h2>Encomendas</h2>
+        <h2>Encomendas VIP</h2>
+
         <p style="color:#bdaaca;margin-top:6px">
           Últimas 100 encomendas registadas
         </p>
       </div>
 
       <div class="actions">
-        <button onclick="loadOrders()">Atualizar</button>
-        <button onclick="logout()" style="background:#75429a;color:white">
+
+        <button id="refreshButton" onclick="loadOrders()">
+          Atualizar
+        </button>
+
+        <button
+          onclick="logout()"
+          style="background:#75429a;color:white"
+        >
           Sair
         </button>
+
       </div>
+
     </div>
 
-    <div id="status"></div>
+    <div id="dashboardStatus"></div>
+
     <div id="orders"></div>
+
   </section>
 
   <p class="small">
@@ -125,127 +208,287 @@ button:disabled{opacity:.5}
 </main>
 
 <script>
+
 const API = "https://yunextptapi2.joaopcm1999.workers.dev";
 
 let adminToken = "";
+let loading = false;
 
 const login = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
+
 const ordersBox = document.getElementById("orders");
 
-function setStatus(message) {
-  document.querySelectorAll("#status").forEach(el => {
-    el.textContent = message;
-  });
+const loginStatus = document.getElementById("loginStatus");
+const dashboardStatus = document.getElementById("dashboardStatus");
+
+function showStatus(message,type=""){
+
+  const visibleStatus = dashboard.classList.contains("hidden")
+    ? loginStatus
+    : dashboardStatus;
+
+  visibleStatus.className = type;
+  visibleStatus.textContent = message;
+
 }
 
-function addText(parent, tag, value) {
-  const element = document.createElement(tag);
-  element.textContent = value ?? "—";
-  parent.appendChild(element);
-  return element;
-}
+function formatDate(value){
 
-function formatDate(value) {
-  if (!value) return "Ainda não registada";
+  if(!value) return "Ainda não registada";
 
   const date = new Date(value);
 
-  if (Number.isNaN(date.getTime())) {
+  if(Number.isNaN(date.getTime())){
     return String(value);
   }
 
   return date.toLocaleString("pt-PT");
+
 }
 
-function createOrderCard(order) {
+function addText(parent,tag,value){
+
+  const element = document.createElement(tag);
+
+  element.textContent = value ?? "—";
+
+  parent.appendChild(element);
+
+  return element;
+
+}
+
+function createOrderCard(order){
+
   const card = document.createElement("article");
+
   card.className = "order";
 
-  addText(card, "h3", order.player_name || "Jogador");
+  addText(
+    card,
+    "h3",
+    order.player_name || "Jogador"
+  );
 
-  addText(card, "p", "Código: " + (order.order_code || "—"));
-  addText(card, "p", "Produto: " + (order.product || "—"));
-  addText(card, "p", "Preço: " + (order.price ?? "—") + " €");
-  addText(card, "p", "Pagamento: " + (order.payment_status || "—"));
-  addText(card, "p", "Estado: " + (order.status || "—"));
-  addText(card, "p", "Entrega: " + (order.delivery_status || "—"));
-  addText(card, "p", "Data da compra: " + formatDate(order.created_at));
-  addText(card, "p", "Data de pagamento: " + formatDate(order.paid_at));
+  addText(
+    card,
+    "p",
+    "Código: " + (order.order_code || "—")
+  );
+
+  addText(
+    card,
+    "p",
+    "Produto: " + (order.product || "—")
+  );
+
+  addText(
+    card,
+    "p",
+    "Preço: " + (order.price ?? "—") + " €"
+  );
+
+  addText(
+    card,
+    "p",
+    "Pagamento: " + (order.payment_status || "—")
+  );
+
+  addText(
+    card,
+    "p",
+    "Estado: " + (order.status || "—")
+  );
+
+  addText(
+    card,
+    "p",
+    "Entrega: " + (order.delivery_status || "—")
+  );
+
+  addText(
+    card,
+    "p",
+    "Data da encomenda: " + formatDate(order.created_at)
+  );
+
+  addText(
+    card,
+    "p",
+    "Data do pagamento: " + formatDate(order.paid_at)
+  );
 
   return card;
+
 }
 
-async function loadOrders() {
-  const tokenInput = document.getElementById("adminToken");
-  const button = document.getElementById("loginButton");
+async function loadOrders(){
 
-  if (!adminToken) {
-    adminToken = tokenInput.value.trim();
+  if(loading) return;
+
+  if(!adminToken){
+
+    adminToken = document
+      .getElementById("adminToken")
+      .value.trim();
+
   }
 
-  if (!adminToken) {
-    setStatus("Introduz o ADMIN_TOKEN.");
+  if(!adminToken){
+
+    showStatus("Introduz o ADMIN_TOKEN.","error");
+
     return;
+
   }
 
-  button.disabled = true;
-  setStatus("A consultar as encomendas...");
+  loading = true;
+
+  const loginButton = document.getElementById("loginButton");
+  const refreshButton = document.getElementById("refreshButton");
+
+  loginButton.disabled = true;
+  refreshButton.disabled = true;
+
   ordersBox.replaceChildren();
 
-  try {
-    const response = await fetch(API + "/admin/orders", {
-      method: "GET",
-      headers: {
-        "Authorization": "Bearer " + adminToken
-      },
-      cache: "no-store"
-    });
+  showStatus("A consultar encomendas...");
 
-    const data = await response.json();
+  try{
 
-    if (response.status === 401) {
-      adminToken = "";
-      setStatus("ADMIN_TOKEN incorreto ou não autorizado.");
-      return;
+    const response = await fetch(
+      API + "/admin/orders",
+      {
+        method:"GET",
+        headers:{
+          "Authorization":"Bearer " + adminToken,
+          "Accept":"application/json"
+        },
+        cache:"no-store"
+      }
+    );
+
+    const responseText = await response.text();
+
+    let data;
+
+    try{
+
+      data = responseText
+        ? JSON.parse(responseText)
+        : {};
+
+    }catch{
+
+      throw new Error(
+        "Resposta inválida da API. HTTP " + response.status
+      );
+
     }
 
-    if (!response.ok || !data.sucesso) {
-      throw new Error(data.erro || "Não foi possível consultar as encomendas.");
+    if(response.status === 401){
+
+      adminToken = "";
+
+      document.getElementById("adminToken").value = "";
+
+      throw new Error(
+        "Acesso não autorizado. Verifica o ADMIN_TOKEN."
+      );
+
+    }
+
+    if(!response.ok || !data.sucesso){
+
+      const details = [
+        data.erro,
+        data.codigo,
+        data.mensagem,
+        data.estadoSQL,
+        "HTTP " + response.status
+      ].filter(Boolean);
+
+      throw new Error(
+        details.join(" | ") ||
+        "Não foi possível consultar as encomendas."
+      );
+
     }
 
     login.classList.add("hidden");
+
     dashboard.classList.remove("hidden");
 
-    const orders = Array.isArray(data.pedidos) ? data.pedidos : [];
+    const orders = Array.isArray(data.pedidos)
+      ? data.pedidos
+      : [];
 
-    if (orders.length === 0) {
-      addText(ordersBox, "p", "Ainda não existem encomendas registadas.")
-        .className = "empty";
-    } else {
+    if(orders.length === 0){
+
+      addText(
+        ordersBox,
+        "p",
+        "Ainda não existem encomendas registadas."
+      ).className = "empty";
+
+    }else{
+
       orders.forEach(order => {
-        ordersBox.appendChild(createOrderCard(order));
+
+        ordersBox.appendChild(
+          createOrderCard(order)
+        );
+
       });
+
     }
 
-    setStatus("Foram encontradas " + orders.length + " encomendas.");
+    showStatus(
+      "Consulta concluída. " +
+      orders.length +
+      " encomendas encontradas.",
+      "success"
+    );
 
-  } catch (error) {
-    console.error(error);
-    setStatus("Erro: " + error.message);
-  } finally {
-    button.disabled = false;
+  }catch(error){
+
+    console.error("Erro no painel YuNextPT:",error);
+
+    showStatus(
+      "Erro: " + error.message,
+      "error"
+    );
+
+  }finally{
+
+    loading = false;
+
+    loginButton.disabled = false;
+    refreshButton.disabled = false;
+
   }
+
 }
 
-function logout() {
+function logout(){
+
   adminToken = "";
+
   document.getElementById("adminToken").value = "";
+
   ordersBox.replaceChildren();
+
   dashboard.classList.add("hidden");
+
   login.classList.remove("hidden");
-  setStatus("Sessão terminada.");
+
+  loginStatus.textContent = "Sessão terminada.";
+
+  dashboardStatus.textContent = "";
+
 }
+
 </script>
 
 </body>
