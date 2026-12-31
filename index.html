@@ -12,44 +12,63 @@
   --dark:#10051e;
   --gold:#ffd12e;
   --panel:#1b0b2b;
-  --text:#d7c6e8;
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
+
 html{scroll-behavior:smooth}
-body{background:var(--dark);color:white;font-family:Arial,sans-serif}
+
+body{
+  background:#10051e;
+  color:white;
+  font-family:Arial,sans-serif;
+  position:relative;
+  min-height:100vh;
+  isolation:isolate;
+}
+
+/* FUNDO RGB ATRÁS DE TODO O SITE */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-30%;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 20%,#a000ff55 0%,transparent 35%),
+    radial-gradient(ellipse at 85% 25%,#00bfff35 0%,transparent 35%),
+    radial-gradient(ellipse at 50% 75%,#ff00d435 0%,transparent 40%),
+    radial-gradient(ellipse at 10% 90%,#5b00ff35 0%,transparent 35%);
+  background-size:150% 150%;
+  animation:backgroundRGB 15s ease-in-out infinite alternate;
+  filter:blur(35px);
+}
+
+@keyframes backgroundRGB{
+  0%{
+    background-position:0% 0%;
+  }
+  50%{
+    background-position:100% 50%;
+  }
+  100%{
+    background-position:30% 100%;
+  }
+}
+
 a{color:white;text-decoration:none}
 button{cursor:pointer;font-weight:bold}
 button:disabled{opacity:.5;cursor:not-allowed}
 
-/* ANIMAÇÃO RGB DAS LINHAS */
-.rgb-line{
-  position:relative;
-  border:1px solid transparent;
-  background:
-    linear-gradient(var(--panel),var(--panel)) padding-box,
-    linear-gradient(90deg,#ff00d4,#7b2cff,#00d9ff,#39ff88,#ffe600,#ff6a00,#ff00d4) border-box;
-  background-size:100% 100%,300% 100%;
-  animation:rgbFlow 6s linear infinite;
-}
-@keyframes rgbFlow{
-  to{background-position:0 0,300% 0}
-}
-@keyframes rgbRotate{
-  to{filter:hue-rotate(360deg)}
-}
-@keyframes titleGlow{
-  from{text-shadow:0 0 5px #a000ff}
-  to{text-shadow:0 0 12px #00d9ff,0 0 20px #7b2cff}
-}
-
 /* CABEÇALHO */
 header{
-  background:#160525;
+  background:#160525ee;
   border-bottom:2px solid #8e20dc;
   position:sticky;
   top:0;
   z-index:10;
 }
+
 nav{
   max-width:1200px;
   margin:auto;
@@ -60,8 +79,10 @@ nav{
   flex-wrap:wrap;
   gap:15px;
 }
+
 .logo{font-size:23px;font-weight:900}
 .logo span{color:var(--gold)}
+
 .links{
   display:flex;
   gap:18px;
@@ -69,13 +90,13 @@ nav{
   font-size:14px;
   font-weight:bold;
 }
+
 .links a:hover{color:var(--gold)}
 
 /* BANNER */
 .hero{
   min-height:440px;
   position:relative;
-  isolation:isolate;
   overflow:hidden;
   display:flex;
   align-items:center;
@@ -83,49 +104,28 @@ nav{
   text-align:center;
   padding:55px 20px;
   background:
-    linear-gradient(180deg,#10051e55 0%,#10051ecc 100%),
+    linear-gradient(180deg,#10051e66 0%,#10051ecc 100%),
     url("banner.png") center 40%/cover no-repeat;
+  border-bottom:2px solid #8527d5;
 }
-.hero::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:9px;
-  border:2px solid transparent;
-  border-radius:16px;
-  background:
-    linear-gradient(#10051e00,#10051e00) padding-box,
-    conic-gradient(from 0deg,#ff00d4,#7b2cff,#00d9ff,#39ff88,#ffe600,#ff6a00,#ff00d4) border-box;
-  animation:rgbRotate 7s linear infinite;
-  pointer-events:none;
-}
-.hero::after{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  left:0;
-  right:0;
-  bottom:0;
-  height:4px;
-  background:linear-gradient(90deg,#ff00d4,#7b2cff,#00d9ff,#39ff88,#ffe600,#ff6a00,#ff00d4);
-  background-size:300% 100%;
-  box-shadow:0 0 12px #a000ff,0 0 24px #00d9ff;
-  animation:rgbFlow 5s linear infinite;
-}
+
 .hero-content{
   width:min(100%,900px);
   position:relative;
   padding:15px;
 }
+
 .hero h1{
   font-size:clamp(42px,9vw,82px);
-  animation:titleGlow 3s ease-in-out infinite alternate;
+  text-shadow:0 0 15px #a000ff88;
 }
+
 .hero h1 span{
   display:block;
   color:var(--gold);
   font-size:.65em;
 }
+
 .hero p{
   margin-top:12px;
   font-weight:bold;
@@ -140,9 +140,12 @@ nav{
   justify-content:center;
   margin:25px 0 15px;
   padding:13px 18px;
-  border-radius:12px;
   background:#180827;
+  border:1px solid #8527d5;
+  border-radius:12px;
+  box-shadow:0 0 12px #a000ff22;
 }
+
 .dot{
   width:10px;
   height:10px;
@@ -157,15 +160,17 @@ nav{
   padding:13px 20px;
   border:none;
   border-radius:9px;
-  background:#8515c9;
+  background:linear-gradient(135deg,#a000ff,#7214ce);
   color:white;
   font-weight:bold;
   margin:5px;
 }
+
 .btn.gold{
   background:linear-gradient(135deg,#ffe15b,#f0a900);
   color:#251000;
 }
+
 .btn:hover{filter:brightness(1.2)}
 
 /* CONTEÚDO */
@@ -174,30 +179,29 @@ nav{
   margin:auto;
   padding:20px;
 }
+
 .grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:16px;
 }
+
+/* CARTÕES SEM RGB NO INTERIOR */
 .panel{
-  position:relative;
-  background:var(--panel);
-  border:1px solid transparent;
+  background:#1b0b2bf2;
+  border:1px solid #8527d5;
   border-radius:15px;
   padding:20px;
-  background:
-    linear-gradient(var(--panel),var(--panel)) padding-box,
-    linear-gradient(90deg,#ff00d4,#7b2cff,#00d9ff,#39ff88,#ffe600,#ff6a00,#ff00d4) border-box;
-  background-size:100% 100%,300% 100%;
-  animation:rgbFlow 8s linear infinite;
   box-shadow:0 8px 25px #0006;
 }
+
 .panel h2{
   color:var(--gold);
   margin-bottom:15px;
 }
+
 .description{
-  color:var(--text);
+  color:#d7c6e8;
   font-size:14px;
   line-height:1.6;
   margin-bottom:12px;
@@ -209,6 +213,7 @@ nav{
   grid-template-columns:repeat(3,1fr);
   gap:8px;
 }
+
 .job{
   background:#200d34;
   border:1px solid #7030a0;
@@ -218,14 +223,16 @@ nav{
   font-size:13px;
   font-weight:bold;
 }
+
 .job span{
   display:block;
   font-size:25px;
   margin-bottom:5px;
 }
+
 .job:hover{
-  border-color:#00d9ff;
-  box-shadow:0 0 10px #7b2cff66;
+  border-color:#a000ff;
+  box-shadow:0 0 10px #7b2cff55;
 }
 
 /* VIP */
@@ -236,10 +243,12 @@ nav{
   text-align:left;
   margin:15px 0;
 }
+
 .vip-list li::before{
   content:"✔ ";
   color:var(--gold);
 }
+
 .price{
   font-size:34px;
   font-weight:900;
@@ -256,13 +265,17 @@ nav{
   padding:12px 0;
   font-size:14px;
 }
+
 .online{color:#50ff83}
+
 .ip{
   font-family:monospace;
   color:#e5aaff;
   word-break:break-all;
 }
+
 .center{text-align:center}
+
 .notice{
   font-size:12px;
   color:#bcaacb;
@@ -270,38 +283,50 @@ nav{
   margin-top:12px;
 }
 
-/* RODAPÉ */
+/* LINHAS RGB DISCRETAS */
 footer{
   text-align:center;
   color:#bba8cc;
   padding:25px;
   border-top:2px solid transparent;
-  border-image:linear-gradient(90deg,#ff00d4,#7b2cff,#00d9ff,#39ff88,#ffe600,#ff6a00) 1;
+  border-image:linear-gradient(
+    90deg,
+    #ff00d4,
+    #7b2cff,
+    #00d9ff,
+    #7b2cff,
+    #ff00d4
+  ) 1;
   margin-top:30px;
+  background:#10051eaa;
 }
 
+/* TELEMÓVEIS */
 @media(max-width:850px){
   .grid{grid-template-columns:1fr}
   nav{justify-content:center}
   .links{justify-content:center}
   .hero{min-height:390px}
 }
+
 @media(max-width:430px){
   .links{gap:12px;font-size:13px}
   .panel{padding:15px}
   .hero{padding:42px 12px}
-  .hero::before{inset:5px}
 }
+
 @media(prefers-reduced-motion:reduce){
-  .hero::before,.hero::after,.hero h1,.panel,footer{animation:none}
+  body::before{animation:none}
 }
 </style>
 </head>
 
 <body>
+
 <header>
 <nav>
   <div class="logo">👑 YuNext<span>PT</span></div>
+
   <div class="links">
     <a href="#inicio">⌂ Início</a>
     <a href="#trabalhos">⚒ Trabalhos</a>
@@ -313,12 +338,14 @@ footer{
 </header>
 
 <main>
+
 <section class="hero" id="inicio">
   <div class="hero-content">
     <h1>YuNextPT <span>SURVIVAL</span></h1>
+
     <p>JOGA · EXPLORA · EVOLUI</p>
 
-    <div class="status rgb-line">
+    <div class="status">
       <span class="dot" id="dot"></span>
       <b id="serverStatus">A verificar servidor...</b>
       <span id="players"></span>
@@ -328,16 +355,21 @@ footer{
       <button class="btn" onclick="copyIP()">▣ COPIAR IP</button>
       <a class="btn gold" href="#trabalhos">JUNTA-TE AGORA!</a>
     </div>
+
     <p id="copyMessage" class="notice"></p>
   </div>
 </section>
 
 <div class="container">
+
 <section class="grid">
 
 <article class="panel" id="trabalhos">
   <h2>⚒ Trabalhos</h2>
-  <p class="description">Escolhe o teu trabalho e começa a ganhar dinheiro!</p>
+
+  <p class="description">
+    Escolhe o teu trabalho e começa a ganhar dinheiro!
+  </p>
 
   <div class="jobs">
     <div class="job"><span>⛏️</span>Mineiro</div>
@@ -358,7 +390,10 @@ footer{
 
 <article class="panel" id="vip">
   <h2>👑 Loja VIP</h2>
-  <p class="description">Desbloqueia vantagens especiais no YuNextPT Survival!</p>
+
+  <p class="description">
+    Desbloqueia vantagens especiais no YuNextPT Survival!
+  </p>
 
   <ul class="vip-list">
     <li>Rank VIP no servidor</li>
@@ -382,10 +417,27 @@ footer{
 
 <article class="panel" id="sobre">
   <h2>ⓘ Informações do Servidor</h2>
-  <div class="info-row"><span>Estado:</span><b class="online" id="state2">A verificar</b></div>
-  <div class="info-row"><span>Jogadores:</span><b id="count2">—</b></div>
-  <div class="info-row"><span>Versão:</span><b>1.21.11</b></div>
-  <div class="info-row"><span>IP:</span><b class="ip">yunextpt.cubixgg.com</b></div>
+
+  <div class="info-row">
+    <span>Estado:</span>
+    <b class="online" id="state2">A verificar</b>
+  </div>
+
+  <div class="info-row">
+    <span>Jogadores:</span>
+    <b id="count2">—</b>
+  </div>
+
+  <div class="info-row">
+    <span>Versão:</span>
+    <b>1.21.11</b>
+  </div>
+
+  <div class="info-row">
+    <span>IP:</span>
+    <b class="ip">yunextpt.cubixgg.com</b>
+  </div>
+
   <button class="btn" onclick="copyIP()">Copiar endereço IP</button>
 </article>
 
@@ -393,23 +445,33 @@ footer{
 
 <section class="panel center" id="ranking" style="margin-top:20px">
   <h2>🏆 YuNextPT Survival</h2>
-  <p class="description">Onde a diversão nunca acaba! Entra no servidor e começa a construir a tua história.</p>
+
+  <p class="description">
+    Onde a diversão nunca acaba! Entra no servidor e começa a construir a tua história.
+  </p>
+
   <button class="btn gold" onclick="copyIP()">Junta-te agora!</button>
 </section>
 
 <section class="center" style="margin-top:22px">
-  <a class="btn" href="admin.html" target="_blank" rel="noopener">🔐 Painel de Administração</a>
+  <a class="btn" href="admin.html" target="_blank" rel="noopener">
+    🔐 Painel de Administração
+  </a>
 </section>
+
 </div>
 </main>
 
-<footer>© 2026 YuNextPT Survival · Todos os direitos reservados</footer>
+<footer>
+  © 2026 YuNextPT Survival · Todos os direitos reservados
+</footer>
 
 <script>
 const SERVER_IP = "yunextpt.cubixgg.com";
 
 async function copyIP(){
   const message = document.getElementById("copyMessage");
+
   try{
     await navigator.clipboard.writeText(SERVER_IP);
     message.textContent = "IP copiado! Cola-o no Minecraft.";
@@ -429,6 +491,7 @@ async function checkServer(){
     const response = await fetch(
       "https://api.mcstatus.io/v2/status/java/" + SERVER_IP
     );
+
     if(!response.ok) throw new Error("Erro");
 
     const data = await response.json();
@@ -446,6 +509,7 @@ async function checkServer(){
       count2.textContent = "0";
       dot.style.background = "#ff4545";
     }
+
   }catch(error){
     status.textContent = "Estado indisponível";
     status2.textContent = "Indisponível";
@@ -458,5 +522,6 @@ async function checkServer(){
 checkServer();
 setInterval(checkServer,60000);
 </script>
+
 </body>
 </html>
