@@ -8,304 +8,606 @@
 <title>Administração | YuNextPT</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  background:radial-gradient(circle at top,#351052,#10051e 65%);
-  color:#fff;
-  font-family:Arial,sans-serif;
-  padding:20px;
-  min-height:100vh;
+:root {
+  --purple:#a000ff;
+  --gold:#ffd12e;
+  --dark:#10051e;
 }
 
-.container{
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  min-height:100vh;
+  padding:20px;
+  color:white;
+  font-family:Arial,sans-serif;
+  background:
+    radial-gradient(circle at 10% 5%,#541080,transparent 40%),
+    radial-gradient(circle at 90% 90%,#35085b,transparent 40%),
+    #10051e;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(#bd55ff22 1px,transparent 1.5px);
+  background-size:35px 35px;
+  animation:particles 20s linear infinite;
+}
+
+@keyframes particles {
+  to {background-position:140px 140px}
+}
+
+.container {
   max-width:1000px;
   margin:25px auto;
+  position:relative;
 }
 
-h1{
-  color:#ffd12e;
-  margin-bottom:8px;
+.header {
+  text-align:center;
+  margin-bottom:28px;
 }
 
-.subtitle{
-  color:#bdaaca;
-  margin-bottom:25px;
+.logo {
+  color:var(--gold);
+  font-size:32px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-shadow:0 0 12px #ffd12e,0 0 30px #a000ff;
+  animation:glow 3s ease-in-out infinite alternate;
 }
 
-.panel{
-  background:#1b0b2b;
-  border:1px solid #60258a;
-  border-radius:15px;
-  padding:20px;
+@keyframes glow {
+  to {text-shadow:0 0 18px #ffd12e,0 0 40px #bd42ff}
+}
+
+.subtitle {
+  color:#c8b7d8;
+  margin-top:9px;
+}
+
+.badge {
+  display:inline-block;
+  margin-top:15px;
+  padding:7px 14px;
+  border:1px solid #a000ff88;
+  border-radius:30px;
+  color:#e4b8ff;
+  background:#a000ff19;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.panel-wrap {
+  padding:2px;
+  border-radius:19px;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
   margin-bottom:20px;
 }
 
-input{
-  width:100%;
-  padding:14px;
-  border:1px solid #75429a;
-  border-radius:8px;
-  background:#10051e;
-  color:white;
-  margin:12px 0;
-  font-size:15px;
+.panel-wrap::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-150%;
+  background:conic-gradient(
+    #7000ff,
+    #e000ff,
+    #6500ff,
+    #b000ff,
+    #7000ff
+  );
+  animation:rgb 6s linear infinite;
 }
 
-button{
-  padding:12px 18px;
-  border:0;
-  border-radius:8px;
-  background:#ffd12e;
-  color:#211300;
-  font-weight:bold;
+@keyframes rgb {
+  to {transform:rotate(360deg)}
+}
+
+.panel {
+  background:linear-gradient(145deg,#241035,#160923);
+  border:1px solid #ffffff12;
+  border-radius:17px;
+  padding:24px;
+  box-shadow:0 15px 50px #0008;
+}
+
+h2 {
+  margin-bottom:12px;
+  color:var(--gold);
+}
+
+.description {
+  color:#c8b7d8;
+  line-height:1.6;
+  font-size:14px;
+}
+
+.password-wrap {
+  position:relative;
+  margin:15px 0;
+}
+
+.password-wrap input {
+  width:100%;
+  padding:15px 65px 15px 15px;
+  border:1px solid #75429a;
+  border-radius:10px;
+  background:#10051e;
+  color:white;
+  font-size:15px;
+  outline:none;
+}
+
+.password-wrap input:focus {
+  border-color:#c45aff;
+  box-shadow:0 0 15px #a000ff55;
+}
+
+.toggle-password {
+  position:absolute;
+  right:8px;
+  top:50%;
+  transform:translateY(-50%);
+  background:#35134f;
+  border:1px solid #75429a;
+  color:#e4b8ff;
+  padding:8px 10px;
+  border-radius:7px;
+  font-size:12px;
   cursor:pointer;
 }
 
-button:disabled{
-  opacity:.5;
+button {
+  padding:13px 19px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(100deg,#ffd12e,#ffb800);
+  color:#211300;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover:not(:disabled) {
+  box-shadow:0 5px 20px #ffd12e44;
+}
+
+button:disabled {
+  opacity:.45;
   cursor:not-allowed;
 }
 
-.actions{
+.main-button {
+  width:100%;
+}
+
+.actions {
   display:flex;
   gap:10px;
   flex-wrap:wrap;
 }
 
-#status{
+#loginStatus,
+#dashboardStatus {
   margin-top:15px;
-  color:#d8c6e8;
+  font-size:14px;
   line-height:1.6;
   overflow-wrap:anywhere;
+  color:#d8c6e8;
 }
 
-.hidden{
-  display:none!important;
-}
-
-.order{
-  background:#241037;
-  border:1px solid #583078;
-  border-radius:12px;
-  padding:16px;
-  margin-top:12px;
-}
-
-.order h3{
-  color:#ffd12e;
-  margin-bottom:12px;
-}
-
-.order p{
-  margin:8px 0;
-  overflow-wrap:anywhere;
-}
-
-.empty{
-  color:#c8b7d8;
-  padding:20px 0;
-}
-
-.top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-.small{
-  color:#9e8bad;
-  font-size:12px;
-  margin-top:20px;
-  text-align:center;
-}
-
-.error{
+.error {
   color:#ff8585!important;
 }
 
-.success{
+.success {
   color:#80e6a1!important;
+}
+
+.loading {
+  color:#dfbaff!important;
+}
+
+.lock-box {
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border:1px solid #ff536b;
+  border-radius:11px;
+  background:#2a1019;
+  color:#ff9eaa;
+  line-height:1.6;
+}
+
+.lock-box strong {
+  display:block;
+  font-size:25px;
+  margin:8px 0;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+
+.stat {
+  padding:18px 12px;
+  border:1px solid #75429a;
+  border-radius:13px;
+  background:#241037;
+  text-align:center;
+}
+
+.stat span {
+  display:block;
+  color:#bdaaca;
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.stat strong {
+  color:var(--gold);
+  font-size:25px;
+}
+
+.order {
+  background:linear-gradient(145deg,#29123d,#1b0b2b);
+  border:1px solid #75429a;
+  border-radius:13px;
+  padding:18px;
+  margin-top:13px;
+}
+
+.order h3 {
+  color:var(--gold);
+  margin-bottom:13px;
+  font-size:18px;
+}
+
+.order p {
+  margin:9px 0;
+  color:#e0d4eb;
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.order .separator {
+  height:1px;
+  background:#75429a55;
+  margin:12px 0;
+}
+
+.empty {
+  color:#c8b7d8;
+  padding:25px 0;
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.hidden {
+  display:none!important;
+}
+
+.small {
+  color:#9e8bad;
+  font-size:12px;
+  margin-top:25px;
+  text-align:center;
+}
+
+.logout {
+  background:#75429a;
+  color:white;
+}
+
+@media(max-width:600px) {
+  .stats {grid-template-columns:1fr}
+  .panel {padding:19px}
 }
 </style>
 </head>
 
 <body>
-
 <main class="container">
 
-  <h1>YuNextPT</h1>
-  <p class="subtitle">Painel de administração — Encomendas VIP</p>
+<header class="header">
+  <div class="logo">YuNextPT</div>
+  <p class="subtitle">Painel privado de administração</p>
+  <span class="badge">✦ ADMINISTRAÇÃO OFICIAL ✦</span>
+</header>
 
-  <!-- LOGIN -->
+<!-- AUTENTICAÇÃO -->
 
-  <section class="panel" id="login">
+<div class="panel-wrap" id="loginWrap">
+<section class="panel" id="login">
 
-    <h2>Autenticação de administrador</h2>
+  <h2>🔐 Autenticação de administrador</h2>
 
-    <p style="color:#c8b7d8;margin-top:8px">
-      Introduz o ADMIN_TOKEN para consultar as encomendas.
-    </p>
+  <p class="description">
+    Coloca aqui a tua palavra-passe para entrares
+    no painel de administração YuNextPT.
+  </p>
 
+  <div class="password-wrap">
     <input
       type="password"
-      id="adminToken"
-      placeholder="ADMIN_TOKEN"
-      autocomplete="off"
+      id="adminPassword"
+      placeholder="Coloca aqui a tua palavra-passe"
+      autocomplete="current-password"
     >
 
-    <button id="loginButton" onclick="loadOrders()">
-      Entrar no painel
+    <button
+      type="button"
+      class="toggle-password"
+      id="togglePassword"
+      onclick="togglePasswordVisibility()"
+    >
+      Mostrar
     </button>
+  </div>
 
-    <div id="loginStatus"></div>
+  <button
+    class="main-button"
+    id="loginButton"
+    onclick="loadOrders()"
+  >
+    Entrar no painel
+  </button>
 
-  </section>
+  <div id="loginStatus"></div>
 
-  <!-- PAINEL -->
+  <div class="lock-box" id="lockBox">
+    🔒 Acesso temporariamente bloqueado.
+    <p>Foram utilizadas as 3 tentativas disponíveis.</p>
+    <strong id="countdown">10:00</strong>
+    <small>Espera até o contador chegar a zero.</small>
+  </div>
 
-  <section class="panel hidden" id="dashboard">
+</section>
+</div>
 
-    <div class="top">
+<!-- PAINEL -->
 
-      <div>
-        <h2>Encomendas VIP</h2>
+<div class="panel-wrap hidden" id="dashboardWrap">
+<section class="panel hidden" id="dashboard">
 
-        <p style="color:#bdaaca;margin-top:6px">
-          Últimas 100 encomendas registadas
-        </p>
-      </div>
-
-      <div class="actions">
-
-        <button id="refreshButton" onclick="loadOrders()">
-          Atualizar
-        </button>
-
-        <button
-          onclick="logout()"
-          style="background:#75429a;color:white"
-        >
-          Sair
-        </button>
-
-      </div>
-
+  <div class="top">
+    <div>
+      <h2>📦 Encomendas VIP</h2>
+      <p class="description">
+        Últimas 100 encomendas registadas.
+      </p>
     </div>
 
-    <div id="dashboardStatus"></div>
+    <div class="actions">
+      <button id="refreshButton" onclick="loadOrders()">
+        ↻ Atualizar
+      </button>
 
-    <div id="orders"></div>
+      <button class="logout" onclick="logout()">
+        Sair
+      </button>
+    </div>
+  </div>
 
-  </section>
+  <div class="stats">
+    <div class="stat">
+      <span>Total de encomendas</span>
+      <strong id="totalOrders">0</strong>
+    </div>
 
-  <p class="small">
-    YuNextPT Survival · Administração privada
-  </p>
+    <div class="stat">
+      <span>Pagamentos confirmados</span>
+      <strong id="paidOrders">0</strong>
+    </div>
+
+    <div class="stat">
+      <span>Entregas pendentes</span>
+      <strong id="pendingOrders">0</strong>
+    </div>
+  </div>
+
+  <div id="dashboardStatus"></div>
+  <div id="orders"></div>
+
+</section>
+</div>
+
+<p class="small">
+  YuNextPT Survival · Administração privada · Acesso protegido
+</p>
 
 </main>
 
 <script>
-
 const API = "https://yunextptapi2.joaopcm1999.workers.dev";
 
-let adminToken = "";
+/*
+  IMPORTANTE:
+  A API atual espera Authorization: Bearer ADMIN_TOKEN.
+  Este exemplo envia a palavra-passe como Bearer.
+  O Worker terá de ser adaptado para validar essa
+  palavra-passe sem expor o ADMIN_TOKEN ao navegador.
+*/
+
+const MAX_ATTEMPTS = 3;
+const LOCK_TIME = 10 * 60 * 1000;
+
+const STORAGE_ATTEMPTS = "yunextpt_admin_attempts";
+const STORAGE_LOCK = "yunextpt_admin_lock";
+
 let loading = false;
+let countdownInterval = null;
 
 const login = document.getElementById("login");
 const dashboard = document.getElementById("dashboard");
-
 const ordersBox = document.getElementById("orders");
 
 const loginStatus = document.getElementById("loginStatus");
 const dashboardStatus = document.getElementById("dashboardStatus");
 
-function showStatus(message,type=""){
+const loginButton = document.getElementById("loginButton");
+const refreshButton = document.getElementById("refreshButton");
 
-  const visibleStatus = dashboard.classList.contains("hidden")
+function togglePasswordVisibility() {
+  const input = document.getElementById("adminPassword");
+  const button = document.getElementById("togglePassword");
+
+  if (input.type === "password") {
+    input.type = "text";
+    button.textContent = "Ocultar";
+  } else {
+    input.type = "password";
+    button.textContent = "Mostrar";
+  }
+}
+
+function getAttempts() {
+  return Number(localStorage.getItem(STORAGE_ATTEMPTS) || 0);
+}
+
+function setAttempts(value) {
+  localStorage.setItem(STORAGE_ATTEMPTS, String(value));
+}
+
+function getLockTime() {
+  return Number(localStorage.getItem(STORAGE_LOCK) || 0);
+}
+
+function isLocked() {
+  return Date.now() < getLockTime();
+}
+
+function showStatus(message, type = "") {
+  const target = dashboard.classList.contains("hidden")
     ? loginStatus
     : dashboardStatus;
 
-  visibleStatus.className = type;
-  visibleStatus.textContent = message;
-
+  target.className = type;
+  target.textContent = message;
 }
 
-function formatDate(value){
+function startLock() {
+  localStorage.setItem(
+    STORAGE_LOCK,
+    String(Date.now() + LOCK_TIME)
+  );
 
-  if(!value) return "Ainda não registada";
+  updateLockDisplay();
+
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+  }
+
+  countdownInterval = setInterval(updateLockDisplay, 1000);
+}
+
+function updateLockDisplay() {
+  const remaining = getLockTime() - Date.now();
+  const lockBox = document.getElementById("lockBox");
+
+  if (remaining <= 0) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+
+    localStorage.removeItem(STORAGE_LOCK);
+    localStorage.removeItem(STORAGE_ATTEMPTS);
+
+    lockBox.style.display = "none";
+    loginButton.disabled = false;
+
+    loginStatus.textContent =
+      "O bloqueio terminou. Podes tentar novamente.";
+
+    loginStatus.className = "success";
+    return;
+  }
+
+  const minutes = Math.floor(remaining / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  document.getElementById("countdown").textContent =
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+
+  lockBox.style.display = "block";
+  loginButton.disabled = true;
+
+  loginStatus.textContent = "Acesso bloqueado temporariamente.";
+  loginStatus.className = "error";
+}
+
+function registerFailedAttempt() {
+  const attempts = getAttempts() + 1;
+  setAttempts(attempts);
+
+  if (attempts >= MAX_ATTEMPTS) {
+    startLock();
+    return;
+  }
+
+  loginStatus.textContent =
+    "Palavra-passe incorreta. Restam " +
+    (MAX_ATTEMPTS - attempts) +
+    " tentativa(s).";
+
+  loginStatus.className = "error";
+}
+
+function formatDate(value) {
+  if (!value) return "Ainda não registada";
 
   const date = new Date(value);
 
-  if(Number.isNaN(date.getTime())){
+  if (Number.isNaN(date.getTime())) {
     return String(value);
   }
 
   return date.toLocaleString("pt-PT");
-
 }
 
-function addText(parent,tag,value){
-
+function addText(parent, tag, value) {
   const element = document.createElement(tag);
-
   element.textContent = value ?? "—";
-
   parent.appendChild(element);
-
   return element;
-
 }
 
-function createOrderCard(order){
-
+function createOrderCard(order) {
   const card = document.createElement("article");
-
   card.className = "order";
 
-  addText(
-    card,
-    "h3",
-    order.player_name || "Jogador"
-  );
+  addText(card, "h3", "👤 " + (order.player_name || "Jogador"));
+  addText(card, "p", "Código: " + (order.order_code || "—"));
+  addText(card, "p", "Produto: " + (order.product || "—"));
+  addText(card, "p", "Preço: " + (order.price ?? "—") + " €");
+  addText(card, "p", "Pagamento: " + (order.payment_status || "—"));
+  addText(card, "p", "Estado: " + (order.status || "—"));
+  addText(card, "p", "Entrega: " + (order.delivery_status || "—"));
 
-  addText(
-    card,
-    "p",
-    "Código: " + (order.order_code || "—")
-  );
-
-  addText(
-    card,
-    "p",
-    "Produto: " + (order.product || "—")
-  );
-
-  addText(
-    card,
-    "p",
-    "Preço: " + (order.price ?? "—") + " €"
-  );
-
-  addText(
-    card,
-    "p",
-    "Pagamento: " + (order.payment_status || "—")
-  );
-
-  addText(
-    card,
-    "p",
-    "Estado: " + (order.status || "—")
-  );
-
-  addText(
-    card,
-    "p",
-    "Entrega: " + (order.delivery_status || "—")
-  );
+  const separator = document.createElement("div");
+  separator.className = "separator";
+  card.appendChild(separator);
 
   addText(
     card,
@@ -320,175 +622,168 @@ function createOrderCard(order){
   );
 
   return card;
-
 }
 
-async function loadOrders(){
+function updateStats(orders) {
+  const paid = orders.filter(order =>
+    ["paid", "completed", "captured", "succeeded"]
+      .includes(String(order.payment_status || "").toLowerCase())
+  ).length;
 
-  if(loading) return;
+  const pending = orders.filter(order =>
+    ["pending", "processing", "failed"]
+      .includes(String(order.delivery_status || "").toLowerCase())
+  ).length;
 
-  if(!adminToken){
+  document.getElementById("totalOrders").textContent = orders.length;
+  document.getElementById("paidOrders").textContent = paid;
+  document.getElementById("pendingOrders").textContent = pending;
+}
 
-    adminToken = document
-      .getElementById("adminToken")
-      .value.trim();
+async function loadOrders() {
+  if (loading) return;
 
+  if (isLocked()) {
+    updateLockDisplay();
+    return;
   }
 
-  if(!adminToken){
+  const passwordInput = document.getElementById("adminPassword");
+  const password = passwordInput.value;
 
-    showStatus("Introduz o ADMIN_TOKEN.","error");
-
+  if (!password) {
+    loginStatus.textContent = "Coloca aqui a tua palavra-passe.";
+    loginStatus.className = "error";
     return;
-
   }
 
   loading = true;
-
-  const loginButton = document.getElementById("loginButton");
-  const refreshButton = document.getElementById("refreshButton");
-
   loginButton.disabled = true;
   refreshButton.disabled = true;
-
   ordersBox.replaceChildren();
 
-  showStatus("A consultar encomendas...");
+  showStatus("A verificar a palavra-passe...", "loading");
 
-  try{
-
-    const response = await fetch(
-      API + "/admin/orders",
-      {
-        method:"GET",
-        headers:{
-          "Authorization":"Bearer " + adminToken,
-          "Accept":"application/json"
-        },
-        cache:"no-store"
-      }
-    );
+  try {
+    const response = await fetch(API + "/admin/orders", {
+      method: "GET",
+      headers: {
+        "Authorization": "Bearer " + password,
+        "Accept": "application/json"
+      },
+      cache: "no-store"
+    });
 
     const responseText = await response.text();
-
     let data;
 
-    try{
-
-      data = responseText
-        ? JSON.parse(responseText)
-        : {};
-
-    }catch{
-
-      throw new Error(
-        "Resposta inválida da API. HTTP " + response.status
-      );
-
+    try {
+      data = responseText ? JSON.parse(responseText) : {};
+    } catch {
+      throw new Error("Resposta inválida da API.");
     }
 
-    if(response.status === 401){
-
-      adminToken = "";
-
-      document.getElementById("adminToken").value = "";
-
-      throw new Error(
-        "Acesso não autorizado. Verifica o ADMIN_TOKEN."
-      );
-
+    if (response.status === 401) {
+      passwordInput.value = "";
+      registerFailedAttempt();
+      return;
     }
 
-    if(!response.ok || !data.sucesso){
-
-      const details = [
-        data.erro,
-        data.codigo,
-        data.mensagem,
-        data.estadoSQL,
-        "HTTP " + response.status
-      ].filter(Boolean);
-
+    if (!response.ok || !data.sucesso) {
       throw new Error(
-        details.join(" | ") ||
+        data.erro ||
+        data.mensagem ||
         "Não foi possível consultar as encomendas."
       );
-
     }
 
+    localStorage.removeItem(STORAGE_ATTEMPTS);
+    localStorage.removeItem(STORAGE_LOCK);
+
+    document.getElementById("lockBox").style.display = "none";
+
     login.classList.add("hidden");
+    document.getElementById("loginWrap").classList.add("hidden");
 
     dashboard.classList.remove("hidden");
+    document.getElementById("dashboardWrap").classList.remove("hidden");
 
     const orders = Array.isArray(data.pedidos)
       ? data.pedidos
       : [];
 
-    if(orders.length === 0){
+    updateStats(orders);
 
+    if (orders.length === 0) {
       addText(
         ordersBox,
         "p",
         "Ainda não existem encomendas registadas."
       ).className = "empty";
-
-    }else{
-
+    } else {
       orders.forEach(order => {
-
-        ordersBox.appendChild(
-          createOrderCard(order)
-        );
-
+        ordersBox.appendChild(createOrderCard(order));
       });
-
     }
 
     showStatus(
-      "Consulta concluída. " +
+      "✓ Consulta concluída. " +
       orders.length +
       " encomendas encontradas.",
       "success"
     );
 
-  }catch(error){
+  } catch (error) {
+    console.error("Erro no painel YuNextPT:", error);
+    showStatus("Erro: " + error.message, "error");
 
-    console.error("Erro no painel YuNextPT:",error);
-
-    showStatus(
-      "Erro: " + error.message,
-      "error"
-    );
-
-  }finally{
-
+  } finally {
     loading = false;
-
-    loginButton.disabled = false;
     refreshButton.disabled = false;
 
+    if (!isLocked()) {
+      loginButton.disabled = false;
+    }
   }
-
 }
 
-function logout(){
-
-  adminToken = "";
-
-  document.getElementById("adminToken").value = "";
+function logout() {
+  document.getElementById("adminPassword").value = "";
+  document.getElementById("adminPassword").type = "password";
+  document.getElementById("togglePassword").textContent = "Mostrar";
 
   ordersBox.replaceChildren();
 
   dashboard.classList.add("hidden");
+  document.getElementById("dashboardWrap").classList.add("hidden");
 
   login.classList.remove("hidden");
+  document.getElementById("loginWrap").classList.remove("hidden");
 
   loginStatus.textContent = "Sessão terminada.";
+  loginStatus.className = "";
 
   dashboardStatus.textContent = "";
-
 }
 
+document.getElementById("adminPassword").addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    loadOrders();
+  }
+});
+
+if (isLocked()) {
+  updateLockDisplay();
+} else {
+  const attempts = getAttempts();
+
+  if (attempts > 0) {
+    loginStatus.textContent =
+      "Tentativas falhadas: " + attempts + " de " + MAX_ATTEMPTS + ".";
+
+    loginStatus.className = "error";
+  }
+}
 </script>
 
 </body>
