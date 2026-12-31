@@ -1,397 +1,250 @@
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#160526">
-<title>YuNextPT | Administração</title>
+<title>Administração | YuNextPT</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#10051e;
+  color:#fff;
+  font-family:Arial,sans-serif;
+  padding:20px;
 }
-
-body {
-  margin: 0;
-  padding: 20px;
-  min-height: 100vh;
-  background: #10051b;
-  color: #fff;
-  font-family: Arial, sans-serif;
+.container{max-width:1000px;margin:25px auto}
+h1{color:#ffd12e;margin-bottom:8px}
+.subtitle{color:#bdaaca;margin-bottom:25px}
+.panel{
+  background:#1b0b2b;
+  border:1px solid #60258a;
+  border-radius:15px;
+  padding:20px;
+  margin-bottom:20px;
 }
-
-.container {
-  max-width: 950px;
-  margin: 35px auto;
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #75429a;
+  border-radius:8px;
+  background:#10051e;
+  color:white;
+  margin:12px 0;
+  font-size:15px;
 }
-
-h1 {
-  color: #c084fc;
-  text-align: center;
-  font-size: 30px;
+button{
+  padding:12px 18px;
+  border:0;
+  border-radius:8px;
+  background:#ffd12e;
+  color:#211300;
+  font-weight:bold;
+  cursor:pointer;
 }
-
-.subtitle {
-  text-align: center;
-  color: #b9a7c9;
-  margin-bottom: 30px;
+button:disabled{opacity:.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+#status{margin-top:15px;color:#d8c6e8;line-height:1.5}
+.hidden{display:none!important}
+.order{
+  background:#241037;
+  border:1px solid #583078;
+  border-radius:12px;
+  padding:16px;
+  margin-top:12px;
 }
-
-.panel {
-  background: #20102e;
-  border: 1px solid #492568;
-  border-radius: 15px;
-  padding: 20px;
-  margin-bottom: 20px;
+.order h3{color:#ffd12e;margin-bottom:12px}
+.order p{margin:8px 0;overflow-wrap:anywhere}
+.tag{
+  display:inline-block;
+  background:#43235d;
+  padding:5px 9px;
+  border-radius:6px;
+  font-size:12px;
+  margin:3px 3px 3px 0;
 }
-
-input, select, button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 10px;
-  border-radius: 8px;
-  border: 1px solid #593477;
-  font-size: 15px;
-}
-
-input, select {
-  background: #12091c;
-  color: white;
-}
-
-button {
-  background: #8b35cf;
-  color: white;
-  border: none;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #a855f7;
-}
-
-.secondary {
-  background: #38204b;
-}
-
-.message {
-  margin-top: 12px;
-  color: #fca5a5;
-  overflow-wrap: anywhere;
-}
-
-.success {
-  color: #86efac;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.stat {
-  background: #170b22;
-  padding: 15px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.stat strong {
-  display: block;
-  color: #c084fc;
-  font-size: 23px;
-  margin-top: 8px;
-}
-
-.order {
-  background: #170b22;
-  border: 1px solid #43245b;
-  border-radius: 10px;
-  padding: 16px;
-  margin-top: 12px;
-  overflow-wrap: anywhere;
-}
-
-.order h3 {
-  color: #d8b4fe;
-  margin-top: 0;
-}
-
-.order small {
-  color: #b9a7c9;
-}
-
-.hidden {
-  display: none;
-}
-
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-@media(max-width: 500px) {
-  body {
-    padding: 12px;
-  }
-
-  .stats {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .actions {
-    grid-template-columns: 1fr;
-  }
-}
+.empty{color:#c8b7d8;padding:20px 0}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.small{color:#9e8bad;font-size:12px;margin-top:20px}
 </style>
 </head>
 
 <body>
+<main class="container">
 
-<div class="container">
+  <h1>YuNextPT</h1>
+  <p class="subtitle">Painel de administração — Encomendas VIP</p>
 
-<h1>YuNextPT</h1>
-<p class="subtitle">Painel de Administração</p>
+  <section class="panel" id="login">
+    <h2>Autenticação de administrador</h2>
+    <p style="color:#c8b7d8;margin-top:8px">
+      Introduz o teu ADMIN_TOKEN para consultar as encomendas.
+    </p>
 
-<section class="panel" id="login">
-  <h2>Autenticação</h2>
-  <p>Introduz o teu token de administração.</p>
+    <input
+      type="password"
+      id="adminToken"
+      placeholder="ADMIN_TOKEN"
+      autocomplete="off"
+    >
 
-  <input
-    type="password"
-    id="token"
-    placeholder="ADMIN_TOKEN"
-    autocomplete="off"
-  >
+    <button id="loginButton" onclick="loadOrders()">
+      Entrar no painel
+    </button>
 
-  <button onclick="loginAdmin()">ENTRAR</button>
-  <p class="message" id="loginMessage"></p>
-</section>
+    <div id="status"></div>
+  </section>
 
-<section id="dashboard" class="hidden">
-
-  <div class="panel">
-    <h2>Visão geral</h2>
-
-    <div class="stats">
-      <div class="stat">
-        Total de encomendas
-        <strong id="total">0</strong>
+  <section class="panel hidden" id="dashboard">
+    <div class="top">
+      <div>
+        <h2>Encomendas</h2>
+        <p style="color:#bdaaca;margin-top:6px">
+          Últimas 100 encomendas registadas
+        </p>
       </div>
 
-      <div class="stat">
-        Pendentes
-        <strong id="pending">0</strong>
+      <div class="actions">
+        <button onclick="loadOrders()">Atualizar</button>
+        <button onclick="logout()" style="background:#75429a;color:white">
+          Sair
+        </button>
       </div>
     </div>
 
-    <button onclick="loadOrders()">ATUALIZAR ENCOMENDAS</button>
-    <button class="secondary" onclick="logout()">TERMINAR SESSÃO</button>
-    <p id="dashboardMessage" class="message"></p>
-  </div>
-
-  <div class="panel">
-    <h2>Pesquisar encomendas</h2>
-    <input
-      id="search"
-      placeholder="Nickname ou código..."
-      oninput="renderOrders()"
-    >
+    <div id="status"></div>
     <div id="orders"></div>
-  </div>
+  </section>
 
-</section>
+  <p class="small">
+    YuNextPT Survival · Administração privada
+  </p>
 
-</div>
+</main>
 
 <script>
-const API =
-  "https://yunextptapi2.joaopcm1999.workers.dev";
+const API = "https://yunextptapi2.joaopcm1999.workers.dev";
 
 let adminToken = "";
-let allOrders = [];
 
-async function apiRequest(path, options = {}) {
-  return fetch(API + path, {
-    ...options,
-    headers: {
-      "Authorization": "Bearer " + adminToken,
-      "Content-Type": "application/json",
-      ...(options.headers || {})
-    }
+const login = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const ordersBox = document.getElementById("orders");
+
+function setStatus(message) {
+  document.querySelectorAll("#status").forEach(el => {
+    el.textContent = message;
   });
 }
 
-async function loginAdmin() {
-  const token = document.getElementById("token").value.trim();
-  const message = document.getElementById("loginMessage");
+function addText(parent, tag, value) {
+  const element = document.createElement(tag);
+  element.textContent = value ?? "—";
+  parent.appendChild(element);
+  return element;
+}
 
-  if (!token) {
-    message.textContent = "Introduz o token.";
-    return;
+function formatDate(value) {
+  if (!value) return "Ainda não registada";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return String(value);
   }
 
-  adminToken = token;
-  message.textContent = "A verificar acesso...";
+  return date.toLocaleString("pt-PT");
+}
 
-  try {
-    const response = await apiRequest("/admin/orders");
-    const data = await response.json();
+function createOrderCard(order) {
+  const card = document.createElement("article");
+  card.className = "order";
 
-    if (!response.ok || !data.sucesso) {
-      adminToken = "";
-      message.textContent =
-        data.erro || "Não foi possível autenticar.";
-      return;
-    }
+  addText(card, "h3", order.player_name || "Jogador");
 
-    document.getElementById("login").classList.add("hidden");
-    document.getElementById("dashboard").classList.remove("hidden");
+  addText(card, "p", "Código: " + (order.order_code || "—"));
+  addText(card, "p", "Produto: " + (order.product || "—"));
+  addText(card, "p", "Preço: " + (order.price ?? "—") + " €");
+  addText(card, "p", "Pagamento: " + (order.payment_status || "—"));
+  addText(card, "p", "Estado: " + (order.status || "—"));
+  addText(card, "p", "Entrega: " + (order.delivery_status || "—"));
+  addText(card, "p", "Data da compra: " + formatDate(order.created_at));
+  addText(card, "p", "Data de pagamento: " + formatDate(order.paid_at));
 
-    allOrders = data.pedidos || [];
-    renderOrders();
-
-  } catch {
-    adminToken = "";
-    message.textContent = "Erro de ligação à API.";
-  }
+  return card;
 }
 
 async function loadOrders() {
-  const message = document.getElementById("dashboardMessage");
-  message.textContent = "A carregar...";
+  const tokenInput = document.getElementById("adminToken");
+  const button = document.getElementById("loginButton");
 
-  try {
-    const response = await apiRequest("/admin/orders");
-    const data = await response.json();
-
-    if (!response.ok || !data.sucesso) {
-      message.textContent = data.erro || "Erro ao carregar.";
-      return;
-    }
-
-    allOrders = data.pedidos || [];
-    renderOrders();
-    message.textContent = "Encomendas atualizadas.";
-    message.className = "message success";
-
-  } catch {
-    message.textContent = "Erro de ligação.";
-  }
-}
-
-function renderOrders() {
-  const container = document.getElementById("orders");
-  const search = document.getElementById("search")
-    .value.toLowerCase().trim();
-
-  const filtered = allOrders.filter(order =>
-    String(order.player_name || "").toLowerCase().includes(search) ||
-    String(order.order_code || "").toLowerCase().includes(search)
-  );
-
-  document.getElementById("total").textContent =
-    allOrders.length;
-
-  document.getElementById("pending").textContent =
-    allOrders.filter(o => o.status === "PENDENTE").length;
-
-  container.replaceChildren();
-
-  if (!filtered.length) {
-    const empty = document.createElement("p");
-    empty.textContent = "Nenhuma encomenda encontrada.";
-    container.appendChild(empty);
-    return;
+  if (!adminToken) {
+    adminToken = tokenInput.value.trim();
   }
 
-  filtered.forEach(order => {
-    const card = document.createElement("div");
-    card.className = "order";
-
-    const title = document.createElement("h3");
-    title.textContent = order.player_name || "Desconhecido";
-
-    const details = document.createElement("p");
-    details.textContent =
-      "Código: " + order.order_code +
-      "\nProduto: " + order.product +
-      "\nPreço: " + order.price + " €" +
-      "\nEstado: " + order.status +
-      "\nPagamento: " + order.payment_status;
-
-    details.style.whiteSpace = "pre-line";
-
-    const label = document.createElement("label");
-    label.textContent = "Alterar estado:";
-
-    const select = document.createElement("select");
-
-    ["PENDENTE", "EM_ANALISE", "CANCELADO"].forEach(status => {
-      const option = document.createElement("option");
-      option.value = status;
-      option.textContent = status;
-      select.appendChild(option);
-    });
-
-    select.value = order.status;
-
-    const button = document.createElement("button");
-    button.textContent = "GUARDAR ESTADO";
-    button.onclick = () =>
-      updateOrder(order.order_code, select.value, button);
-
-    card.append(title, details, label, select, button);
-    container.appendChild(card);
-  });
-}
-
-async function updateOrder(code, status, button) {
-  if (!confirm("Queres alterar o estado desta encomenda?")) {
+  if (!adminToken) {
+    setStatus("Introduz o ADMIN_TOKEN.");
     return;
   }
 
   button.disabled = true;
-  button.textContent = "A guardar...";
+  setStatus("A consultar as encomendas...");
+  ordersBox.replaceChildren();
 
   try {
-    const response = await apiRequest("/admin/order", {
-      method: "PATCH",
-      body: JSON.stringify({
-        codigo: code,
-        estado: status
-      })
+    const response = await fetch(API + "/admin/orders", {
+      method: "GET",
+      headers: {
+        "Authorization": "Bearer " + adminToken
+      },
+      cache: "no-store"
     });
 
     const data = await response.json();
 
-    if (!response.ok || !data.sucesso) {
-      alert(data.erro || "Não foi possível atualizar.");
+    if (response.status === 401) {
+      adminToken = "";
+      setStatus("ADMIN_TOKEN incorreto ou não autorizado.");
       return;
     }
 
-    alert("Estado atualizado com sucesso!");
-    await loadOrders();
+    if (!response.ok || !data.sucesso) {
+      throw new Error(data.erro || "Não foi possível consultar as encomendas.");
+    }
 
-  } catch {
-    alert("Erro de ligação à API.");
+    login.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    const orders = Array.isArray(data.pedidos) ? data.pedidos : [];
+
+    if (orders.length === 0) {
+      addText(ordersBox, "p", "Ainda não existem encomendas registadas.")
+        .className = "empty";
+    } else {
+      orders.forEach(order => {
+        ordersBox.appendChild(createOrderCard(order));
+      });
+    }
+
+    setStatus("Foram encontradas " + orders.length + " encomendas.");
+
+  } catch (error) {
+    console.error(error);
+    setStatus("Erro: " + error.message);
   } finally {
     button.disabled = false;
-    button.textContent = "GUARDAR ESTADO";
   }
 }
 
 function logout() {
   adminToken = "";
-  allOrders = [];
-
-  document.getElementById("token").value = "";
-  document.getElementById("dashboard").classList.add("hidden");
-  document.getElementById("login").classList.remove("hidden");
-  document.getElementById("loginMessage").textContent = "";
+  document.getElementById("adminToken").value = "";
+  ordersBox.replaceChildren();
+  dashboard.classList.add("hidden");
+  login.classList.remove("hidden");
+  setStatus("Sessão terminada.");
 }
 </script>
 
