@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -43,8 +42,7 @@ body::before {
   position:fixed;
   inset:0;
   pointer-events:none;
-  background:
-    radial-gradient(circle,#bd55ff22 1px,transparent 1.5px);
+  background:radial-gradient(circle,#bd55ff22 1px,transparent 1.5px);
   background-size:35px 35px;
   opacity:.35;
   animation:particles 20s linear infinite;
@@ -102,9 +100,7 @@ body::before {
   font-weight:900;
   letter-spacing:2px;
   margin-bottom:8px;
-  text-shadow:
-    0 0 8px #ffd12e,
-    0 0 22px #a000ff;
+  text-shadow:0 0 8px #ffd12e,0 0 22px #a000ff;
   animation:logoGlow 3s ease-in-out infinite alternate;
 }
 
@@ -460,8 +456,11 @@ const paypalArea = document.getElementById("paypal-area");
 
 function showStatus(message, type = "") {
   statusBox.className = type;
-  statusBox.innerHTML = "";
   statusBox.textContent = message;
+}
+
+function delay(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 function turnstileSuccess(token) {
@@ -508,13 +507,13 @@ async function apiRequest(path, options = {}) {
     );
   }
 
-  const text = await response.text();
+  const responseText = await response.text();
   let data;
 
   try {
-    data = text ? JSON.parse(text) : {};
+    data = responseText ? JSON.parse(responseText) : {};
   } catch {
-    console.error("Resposta inválida da API:", text);
+    console.error("Resposta inválida da API:", responseText);
     throw new Error("A API devolveu uma resposta inválida.");
   }
 
@@ -531,8 +530,102 @@ async function apiRequest(path, options = {}) {
   return data;
 }
 
+/*
+ * Consulta o estado da encomenda.
+ * Só apresenta VIP entregue quando a API confirmar ENTREGUE.
+ */
+async function checkVipDelivery(orderCode) {
+  if (!orderCode) {
+    showStatus(
+      "Pagamento confirmado! A encomenda foi recebida, mas não foi possível consultar o estado da entrega. Guarda o comprovativo.",
+      "success"
+    );
+    return;
+  }
+
+  showStatus(
+    "✓ Pagamento confirmado! A aguardar que o servidor ative o teu VIP...",
+    "loading"
+  );
+
+  const maxAttempts = 20;
+  const interval = 3000;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const result = await apiRequest(
+        "/order?code=" + encodeURIComponent(orderCode),
+        { method: "GET" }
+      );
+
+      const order =
+        result.encomenda ||
+        result.order ||
+        result.pedido ||
+        result;
+
+      const deliveryStatus = String(
+        order.delivery_status ??
+        order.deliveryStatus ??
+        order.estado_entrega ??
+        order.estadoEntrega ??
+        order.entrega ??
+        ""
+      ).trim().toUpperCase();
+
+      if (
+        deliveryStatus === "ENTREGUE" ||
+        deliveryStatus === "DELIVERED" ||
+        deliveryStatus === "SUCCESS"
+      ) {
+        showStatus(
+          "✓ PAGAMENTO CONFIRMADO!\n✓ VIP ENTREGUE COM SUCESSO!\n\nNickname: " +
+          playerNick +
+          "\nCódigo da encomenda: " +
+          orderCode +
+          "\n\nJá podes entrar no servidor YuNextPT.",
+          "success"
+        );
+
+        paypalArea.classList.add("hidden");
+        return;
+      }
+
+      if (
+        deliveryStatus === "ERRO" ||
+        deliveryStatus === "ERROR" ||
+        deliveryStatus === "FALHOU"
+      ) {
+        showStatus(
+          "Pagamento confirmado, mas ocorreu um erro na entrega do VIP. Guarda o código " +
+          orderCode +
+          " e contacta o suporte YuNextPT.",
+          "error"
+        );
+        return;
+      }
+
+    } catch (error) {
+      console.error("Erro ao consultar entrega:", error);
+    }
+
+    if (attempt < maxAttempts) {
+      await delay(interval);
+    }
+  }
+
+  showStatus(
+    "✓ Pagamento confirmado!\n\nO teu VIP ainda está a aguardar ativação pelo servidor.\n\nNickname: " +
+    playerNick +
+    "\nCódigo da encomenda: " +
+    orderCode +
+    "\n\nNão precisas de pagar novamente. Aguarda pela ativação ou contacta o suporte se continuar pendente.",
+    "success"
+  );
+}
+
 async function preparePayment() {
-  if (creatingOrder) return;
+  if (creatingOrder || paymentInProgress) return;
 
   const nick = document.getElementById("nickname").value.trim();
   const accepted = document.getElementById("accept").checked;
@@ -587,12 +680,21 @@ async function preparePayment() {
     playerNick = playerData.nick || nick;
 
     paypalArea.classList.remove("hidden");
-    continueButton.classList.add("hidden");
 
     if (!paypalReady) {
-      renderPayPalButtons();
-      paypalReady = true;
+      showStatus("A carregar o checkout PayPal...", "loading");
+
+      try {
+        await renderPayPalButtons();
+        paypalReady = true;
+      } catch (error) {
+        paypalReady = false;
+        paypalArea.classList.add("hidden");
+        throw error;
+      }
     }
+
+    continueButton.classList.add("hidden");
 
     showStatus(
       "✓ Jogador validado! Escolhe PayPal para continuar.",
@@ -601,11 +703,15 @@ async function preparePayment() {
 
   } catch (error) {
     console.error("Erro ao preparar pagamento:", error);
+
     showStatus(
       error.message || "Não foi possível validar o jogador.",
       "error"
     );
+
+    continueButton.classList.remove("hidden");
     continueButton.disabled = false;
+
   } finally {
     creatingOrder = false;
   }
@@ -615,7 +721,7 @@ function renderPayPalButtons() {
   const container = document.getElementById("paypal-buttons");
   container.innerHTML = "";
 
-  paypal.Buttons({
+  return paypal.Buttons({
 
     onClick: function(data, actions) {
       if (!playerNick) {
@@ -675,11 +781,14 @@ function renderPayPalButtons() {
 
       } catch (error) {
         console.error("Erro createOrder:", error);
+
+        paymentInProgress = false;
+
         showStatus(
           "Erro ao criar encomenda: " + error.message,
           "error"
         );
-        paymentInProgress = false;
+
         throw error;
 
       } finally {
@@ -708,21 +817,22 @@ function renderPayPalButtons() {
           throw new Error("O PayPal não confirmou o pagamento.");
         }
 
-        showStatus(
-          "✓ Pagamento de teste confirmado! Código da encomenda: " +
-          (result.codigo || vipOrderCode) +
-          ". Confirma agora o estado da entrega VIP no servidor.",
-          "success"
-        );
+        vipOrderCode = result.codigo || vipOrderCode;
 
         paypalArea.classList.add("hidden");
 
+        await checkVipDelivery(vipOrderCode);
+
       } catch (error) {
         console.error("Erro ao confirmar pagamento:", error);
+
         showStatus(
-          "Erro na confirmação: " + error.message,
+          "Não foi possível confirmar o pagamento: " +
+          error.message +
+          ". Não repitas o pagamento sem verificar primeiro o estado da encomenda.",
           "error"
         );
+
       } finally {
         paymentInProgress = false;
       }
@@ -730,10 +840,12 @@ function renderPayPalButtons() {
 
     onCancel: function() {
       paymentInProgress = false;
+
       showStatus(
         "Pagamento cancelado. Podes tentar novamente após renovar o Turnstile.",
         "error"
       );
+
       resetTurnstile();
     },
 
@@ -748,22 +860,14 @@ function renderPayPalButtons() {
 
       showStatus(
         "Erro PayPal: " + message +
-        ". Tenta novamente ou consulta a consola do navegador.",
+        ". Tenta novamente ou atualiza a página.",
         "error"
       );
 
       resetTurnstile();
     }
 
-  }).render("#paypal-buttons").catch(function(error) {
-    console.error("Erro ao carregar botões PayPal:", error);
-
-    showStatus(
-      "Não foi possível carregar os botões PayPal. " +
-      (error.message || ""),
-      "error"
-    );
-  });
+  }).render("#paypal-buttons");
 }
 </script>
 
